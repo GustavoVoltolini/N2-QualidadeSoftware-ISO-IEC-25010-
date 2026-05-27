@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Auditoria ISO 25010 — {{ m.repo.source }}</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --ink: #1d2733; --muted: #65788c;
+    --line: #e6ebf0; --ok: #16a34a; --warn: #d97706; --bad: #dc2626; --na: #6b7280;
+    --accent: #2563eb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+         color: var(--ink); background: var(--bg); }
+  header { background: linear-gradient(135deg, #1e293b, #0f172a); color: #fff;
+           padding: 32px 48px; }
+  header h1 { margin: 0 0 6px; font-size: 26px; font-weight: 600; }
+  header p { margin: 0; color: #94a3b8; font-size: 13px; }
+  main { padding: 32px 48px; max-width: 1200px; margin: 0 auto; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+          padding: 20px 22px; }
+  .card h3 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase;
+             letter-spacing: 0.04em; color: var(--muted); font-weight: 600; }
+  .score { font-size: 36px; font-weight: 700; line-height: 1; }
+  .verdict { display: inline-block; padding: 3px 10px; border-radius: 999px;
+             font-size: 12px; font-weight: 600; margin-top: 8px; }
+  .verdict.aprovado    { background: #dcfce7; color: var(--ok); }
+  .verdict.atencao     { background: #fef3c7; color: var(--warn); }
+  .verdict.reprovado   { background: #fee2e2; color: var(--bad); }
+  .verdict.nao_avaliado{ background: #e5e7eb; color: var(--na); }
+  .rationale { color: var(--muted); font-size: 13px; margin-top: 12px; line-height: 1.5; }
+  section { margin-top: 36px; }
+  section h2 { font-size: 18px; border-bottom: 2px solid var(--line);
+               padding-bottom: 8px; margin-bottom: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff;
+          border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+  th { background: #f9fafc; font-weight: 600; color: var(--muted);
+       text-transform: uppercase; font-size: 11px; letter-spacing: 0.04em; }
+  tr:last-child td { border-bottom: 0; }
+  .risk { display: inline-block; padding: 2px 8px; border-radius: 4px; font-weight: 600;
+          font-size: 11px; text-transform: uppercase; }
+  .risk.baixo      { background: #dcfce7; color: var(--ok); }
+  .risk.moderado   { background: #fef3c7; color: var(--warn); }
+  .risk.alto       { background: #fed7aa; color: #c2410c; }
+  .risk.muito_alto { background: #fee2e2; color: var(--bad); }
+  .verdict-banner { padding: 18px 24px; border-radius: 10px; margin-bottom: 24px;
+                    font-size: 15px; font-weight: 500; }
+  .verdict-banner.aprovado    { background: #dcfce7; border-left: 4px solid var(--ok); }
+  .verdict-banner.atencao     { background: #fef3c7; border-left: 4px solid var(--warn); }
+  .verdict-banner.reprovado   { background: #fee2e2; border-left: 4px solid var(--bad); }
+  .verdict-banner.nao_avaliado{ background: #e5e7eb; border-left: 4px solid var(--na); }
+  code { font-family: "JetBrains Mono", Menlo, monospace; font-size: 12px;
+         background: #f1f5f9; padding: 1px 5px; border-radius: 3px; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 6px;
+        overflow-x: auto; font-size: 12px; }
+  .badge-num { display: inline-block; min-width: 28px; padding: 2px 8px;
+               background: #eff6ff; color: var(--accent); border-radius: 4px;
+               font-weight: 600; text-align: center; }
+  footer { text-align: center; color: var(--muted); font-size: 12px;
+           padding: 32px; border-top: 1px solid var(--line); margin-top: 48px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Auditoria de Qualidade — ISO/IEC 25010</h1>
+  <p>Repositório: <strong>{{ m.repo.source }}</strong> · Gerado em {{ generated_at }}</p>
+</header>
+
+<main>
+
+  <!-- SUMÁRIO EXECUTIVO -->
+  <div class="verdict-banner {{ m.overall.verdict }}">
+    {{ m.overall.narrative }}
+    Pontuação geral: <strong>{{ '%.1f'|format(m.overall.score) }}/100</strong>
+  </div>
+
+  <div class="grid">
+    {% for s in m.scores %}
+    <div class="card">
+      <h3>{{ s.name }}</h3>
+      <div class="score">{{ '%.0f'|format(s.score) }}<span style="font-size:16px;color:var(--muted);">/100</span></div>
+      <span class="verdict {{ s.verdict }}">{{ s.verdict|replace('_',' ') }}</span>
+      <p class="rationale">{{ s.rationale }}</p>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- INVENTÁRIO -->
+  <section>
+    <h2>Visão Geral do Projeto</h2>
+    <table>
+      <tr><th>Arquivos Java analisados</th><td>{{ m.inventory.files }}</td></tr>
+      <tr><th>Total de classes</th><td>{{ m.inventory.classes }}</td></tr>
+      <tr><th>Total de métodos</th><td>{{ m.inventory.methods }}</td></tr>
+      <tr><th>Linhas de código (LOC)</th><td>{{ m.inventory.loc }}</td></tr>
+      <tr><th>Arquivos de teste</th><td>{{ m.inventory.test_files }}</td></tr>
+    </table>
+  </section>
+
+  <!-- COMPLEXIDADE -->
+  <section>
+    <h2>Módulo I — Complexidade Ciclomática (McCabe)</h2>
+    <p class="rationale">
+      Média: <span class="badge-num">{{ '%.2f'|format(m.complexity.avg_complexity) }}</span> ·
+      Máxima: <span class="badge-num">{{ m.complexity.max_complexity }}</span> ·
+      Distribuição:
+      <span class="risk baixo">{{ m.complexity.distribution.baixo }} baixo</span>
+      <span class="risk moderado">{{ m.complexity.distribution.moderado }} moderado</span>
+      <span class="risk alto">{{ m.complexity.distribution.alto }} alto</span>
+      <span class="risk muito_alto">{{ m.complexity.distribution.muito_alto }} muito alto</span>
+    </p>
+    {% if m.complexity.top_offenders %}
+    <table>
+      <thead><tr><th>Arquivo</th><th>Classe</th><th>Método</th><th>CC</th><th>Risco</th></tr></thead>
+      <tbody>
+        {% for o in m.complexity.top_offenders %}
+        <tr>
+          <td><code>{{ o.file }}</code></td>
+          <td>{{ o.class }}</td>
+          <td>{{ o.method }}</td>
+          <td><strong>{{ o.complexity }}</strong></td>
+          <td><span class="risk {{ o.risk }}">{{ o.risk|replace('_',' ') }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+  </section>
+
+  <!-- CBO -->
+  <section>
+    <h2>Módulo I — Acoplamento entre Objetos (CBO)</h2>
+    <p class="rationale">
+      Classes analisadas: <span class="badge-num">{{ m.coupling.total_classes }}</span> ·
+      CBO médio: <span class="badge-num">{{ '%.2f'|format(m.coupling.avg_cbo) }}</span> ·
+      CBO máximo: <span class="badge-num">{{ m.coupling.max_cbo }}</span>
+    </p>
+    {% if m.coupling.top_offenders %}
+    <table>
+      <thead><tr><th>Arquivo</th><th>Classe</th><th>CBO</th><th>Tipos referenciados (amostra)</th></tr></thead>
+      <tbody>
+        {% for o in m.coupling.top_offenders %}
+        <tr>
+          <td><code>{{ o.file }}</code></td>
+          <td>{{ o.class }}</td>
+          <td><strong>{{ o.cbo }}</strong></td>
+          <td><code>{{ o.used_types[:8]|join(', ') }}{% if o.used_types|length > 8 %}, …{% endif %}</code></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+  </section>
+
+  <!-- DUPLICAÇÃO -->
+  <section>
+    <h2>Módulo I — Duplicação de Código</h2>
+    <p class="rationale">
+      Blocos duplicados (≥5 linhas): <span class="badge-num">{{ m.duplication.duplicated_blocks }}</span> ·
+      Ocorrências totais: <span class="badge-num">{{ m.duplication.total_occurrences }}</span>
+    </p>
+    {% if m.duplication.hotspots %}
+    <table>
+      <thead><tr><th>#</th><th>Ocorrências</th><th>Linhas</th><th>Locais (amostra)</th></tr></thead>
+      <tbody>
+        {% for h in m.duplication.hotspots %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td><strong>{{ h.occurrences }}</strong></td>
+          <td>{{ h.lines }}</td>
+          <td>
+            {% for loc in h.locations[:3] %}
+              <code>{{ loc[0] }}:{{ loc[1] }}</code>{% if not loop.last %} · {% endif %}
+            {% endfor %}
+            {% if h.locations|length > 3 %} <em>(+{{ h.locations|length - 3 }})</em>{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+  </section>
+
+  <!-- DINÂMICA -->
+  <section>
+    <h2>Módulo II — Eficiência de Desempenho</h2>
+    <p class="rationale">Status: <strong>{{ m.dynamic.status }}</strong> · {{ m.dynamic.detail }}</p>
+    {% if m.dynamic.endpoints %}
+      {% for ep in m.dynamic.endpoints %}
+      <h4 style="margin-top:18px;"><code>{{ ep.endpoint }}</code>
+          {% if m.dynamic.latency_growth_pct[ep.endpoint] is defined %}
+          — crescimento de latência: <strong>{{ '%.0f'|format(m.dynamic.latency_growth_pct[ep.endpoint]) }}%</strong>
+          {% endif %}
+      </h4>
+      <table>
+        <thead><tr><th>Carga</th><th>Latência média (ms)</th><th>Mediana</th><th>p95</th><th>Erros</th></tr></thead>
+        <tbody>
+          {% for r in ep.runs %}
+          <tr>
+            <td>{{ r.n }}</td>
+            <td>{{ '%.1f'|format(r.avg_ms) }}</td>
+            <td>{{ '%.1f'|format(r.median_ms) }}</td>
+            <td>{{ '%.1f'|format(r.p95_ms) }}</td>
+            <td>{{ r.errors }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endfor %}
+    {% endif %}
+  </section>
+
+  <!-- COBERTURA -->
+  <section>
+    <h2>Módulo III — Cobertura de Testes</h2>
+    <p class="rationale">Status: <strong>{{ m.coverage.status }}</strong> · {{ m.coverage.detail }}</p>
+    {% if m.coverage.status == 'ok' %}
+    <p>
+      Cobertura geral: <span class="badge-num">{{ '%.1f'|format(m.coverage.overall_pct) }}%</span>
+      ({{ m.coverage.covered_lines }} cobertas / {{ m.coverage.missed_lines }} não cobertas)
+    </p>
+      {% if m.coverage.worst_files %}
+      <h4>Arquivos com menor cobertura</h4>
+      <table>
+        <thead><tr><th>Arquivo</th><th>%</th><th>Cobertas</th><th>Faltando</th></tr></thead>
+        <tbody>
+          {% for f in m.coverage.worst_files %}
+          <tr>
+            <td><code>{{ f.file }}</code></td>
+            <td><strong>{{ '%.1f'|format(f.pct) }}%</strong></td>
+            <td>{{ f.covered }}</td>
+            <td>{{ f.missed }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+    {% endif %}
+  </section>
+
+  <!-- DETALHE POR ARQUIVO -->
+  <section>
+    <h2>Detalhe por Arquivo</h2>
+    <table>
+      <thead><tr><th>Arquivo</th><th>Métodos</th><th>CC total</th><th>CC máx</th><th>Cobertura</th></tr></thead>
+      <tbody>
+        {% for f in m.per_file %}
+        <tr>
+          <td><code>{{ f.file }}</code></td>
+          <td>{{ f.methods }}</td>
+          <td>{{ f.cc_total }}</td>
+          <td>{{ f.cc_max }}</td>
+          <td>
+            {% if f.coverage_pct is not none %}
+              {{ '%.1f'|format(f.coverage_pct) }}%
+            {% else %}—{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+</main>
+
+<footer>
+  Gerado por <strong>ISO 25010 Audit Tool</strong> · Use Ctrl+P para exportar como PDF.
+</footer>
+</body>
+</html>

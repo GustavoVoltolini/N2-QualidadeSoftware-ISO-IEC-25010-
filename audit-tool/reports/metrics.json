@@ -1,0 +1,3034 @@
+{
+  "repo": {
+    "source": "https://github.com/apache/commons-lang.git",
+    "path": "C:\\Users\\iohan\\AppData\\Local\\Temp\\audit_repo_6gi31ibt"
+  },
+  "inventory": {
+    "files": 262,
+    "classes": 280,
+    "methods": 3847,
+    "loc": 102625,
+    "test_files": 355
+  },
+  "complexity": {
+    "total_methods": 3847,
+    "avg_complexity": 1.5492591629841435,
+    "max_complexity": 35,
+    "distribution": {
+      "baixo": 3829,
+      "moderado": 13,
+      "alto": 5,
+      "muito_alto": 0
+    },
+    "top_offenders": [
+      {
+        "file": "src\\main\\java\\org\\apache\\commons\\lang3\\RandomStringUtils.java",
+        "class": "RandomStringUtils",
+        "method": "random",
+        "complexity": 35,
+        "risk": "alto"
+      },
+      {
+        "file": "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\ToStringStyle.java",
+        "class": "ToStringStyle",
+        "method": "appendInternal",
+        "complexity": 25,
+        "risk": "alto"
+      },
+      {
+        "file": "src\\main\\java\\org\\apache\\commons\\lang3\\math\\NumberUtils.java",
+        "class": "NumberUtils",
+        "method": "createNumber",
+        "complexity": 25,
+        "risk": "alto"
+      },
+      {
+        "file": "src\\main\\java\\org\\apache\\commons\\lang3\\time\\DurationFormatUtils.java",
+        "class": "DurationFormatUtils",
+        "method": "format",
+        "complexity": 22,
+        "risk": "alto"
+      },
+      {
+        "file": "src\\main\\java\\org\\apache\\commons\\lang3\\time\\DateUtils.java",
+        "class": "DateUtils",
+        "method": "modify",
+        "complexity": 21,
+        "risk": "alto"
+      },
+      {
+        "file": "src\\main\\java\\org\\apache\\commons\\lang3\\ClassUtils.java",
+        "class": "ClassUtils",
+        "method": "isAssignable",
+        "complexity": 18,
+        "risk": "moderado"
+      },
+      {
+        "file": "src\\main\\java\\org\\apache\\commons\\lang3\\CharSequenceUtils.java",
+        "class": "CharSequenceUtils",
+        "method": "lastIndexOf",
+        "complexity": 17,
+        "risk": "moderado"
+      },
+      {
+        "file": "src\\main\\java\\org\\apache\\commons\\lang3\\StringUtils.java",
+        "class": "StringUtils",
+        "method": "splitWorker",
+        "complexity": 15,
+        "risk": "moderado"
+      },
+      {
+        "file": "src\\main\\java\\org\\apache\\commons\\lang3\\text\\StrSubstitutor.java",
+        "class": "StrSubstitutor",
+        "method": "substitute",
+        "complexity": 15,
+        "risk": "moderado"
+      },
+      {
+        "file": "src\\main\\java\\org\\apache\\commons\\lang3\\StringUtils.java",
+        "class": "StringUtils",
+        "method": "replaceEach",
+        "complexity": 14,
+        "risk": "moderado"
+      }
+    ]
+  },
+  "coupling": {
+    "total_classes": 280,
+    "avg_cbo": 6.485714285714286,
+    "max_cbo": 40,
+    "top_offenders": [
+      {
+        "file": "src\\main\\java\\org\\apache\\commons\\lang3\\time\\FastDatePrinter.java",
+        "class": "FastDatePrinter",
+        "cbo": 40,
+        "used_types": [
+          "Appendable",
+          "ArrayList",
+          "B",
+          "Calendar",
+          "CharacterLiteral",
+          "ConcurrentHashMap",
+          "ConcurrentMap",
+          "Date",
+          "DateFormatSymbols",
+          "DatePrinter",
+          "DayInWeekField",
+          "FieldPosition",
+          "IllegalArgumentException",
+          "Iso8601_Rule",
+          "List",
+          "Locale",
+          "Long",
+          "NumberRule",
+          "Object",
+          "ObjectInputStream",
+          "PaddedNumberField",
+          "Rule",
+          "Serializable",
+          "String",
+          "StringBuffer",
+          "StringBuilder",
+          "StringLiteral",
+          "TextField",
+          "TimeZone",
+          "TimeZoneDisplayKey",
+          "TimeZoneNameRule",
+          "TimeZoneNumberRule",
+          "TwelveHourField",
+          "TwentyFourHourField",
+          "TwoDigitMonthField",
+          "TwoDigitNumberField",
+          "TwoDigitYearField",
+          "UnpaddedMonthField",
+          "UnpaddedNumberField",
+          "WeekYear"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\Failable.java",
+        "class": "Failable",
+        "cbo": 39,
+        "used_types": [
+          "BiConsumer",
+          "BiFunction",
+          "BiPredicate",
+          "Callable",
+          "Collection",
+          "Consumer",
+          "E1",
+          "E2",
+          "E3",
+          "FailableBiConsumer",
+          "FailableBiFunction",
+          "FailableBiPredicate",
+          "FailableBooleanSupplier",
+          "FailableCallable",
+          "FailableConsumer",
+          "FailableDoubleBinaryOperator",
+          "FailableDoubleConsumer",
+          "FailableDoubleSupplier",
+          "FailableFunction",
+          "FailableIntConsumer",
+          "FailableIntSupplier",
+          "FailableLongConsumer",
+          "FailableLongSupplier",
+          "FailablePredicate",
+          "FailableRunnable",
+          "FailableShortSupplier",
+          "FailableStream",
+          "FailableSupplier",
+          "Function",
+          "IOException",
+          "Object",
+          "Predicate",
+          "Runnable",
+          "RuntimeException",
+          "Stream",
+          "Supplier",
+          "Throwable",
+          "UncheckedIOException",
+          "UndeclaredThrowableException"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\org\\apache\\commons\\lang3\\time\\FastDateParser.java",
+        "class": "FastDateParser",
+        "cbo": 38,
+        "used_types": [
+          "ArrayList",
+          "Calendar",
+          "CaseInsensitiveTextStrategy",
+          "Comparator",
+          "ConcurrentHashMap",
+          "ConcurrentMap",
+          "CopyQuotedStrategy",
+          "Date",
+          "DateParser",
+          "HashMap",
+          "ISO8601TimeZoneStrategy",
+          "IllegalArgumentException",
+          "IllegalStateException",
+          "Integer",
+          "List",
+          "ListIterator",
+          "Locale",
+          "Map",
+          "Matcher",
+          "NumberStrategy",
+          "Object",
+          "ObjectInputStream",
+          "ParseException",
+          "ParsePosition",
+          "Pattern",
+          "PatternStrategy",
+          "Serializable",
+          "Set",
+          "Strategy",
+          "StrategyAndWidth",
+          "StrategyParser",
+          "String",
+          "StringBuilder",
+          "TimeZone",
+          "TimeZoneStrategy",
+          "TreeMap",
+          "TreeSet",
+          "TzInfo"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\org\\apache\\commons\\lang3\\Functions.java",
+        "class": "Functions",
+        "cbo": 36,
+        "used_types": [
+          "BiConsumer",
+          "BiFunction",
+          "BiPredicate",
+          "Callable",
+          "Collection",
+          "Consumer",
+          "FailableBiConsumer",
+          "FailableBiFunction",
+          "FailableBiPredicate",
+          "FailableBooleanSupplier",
+          "FailableCallable",
+          "FailableConsumer",
+          "FailableFunction",
+          "FailablePredicate",
+          "FailableRunnable",
+          "FailableStream",
+          "FailableSupplier",
+          "Function",
+          "I",
+          "IOException",
+          "O",
+          "O1",
+          "O2",
+          "Predicate",
+          "Runnable",
+          "RuntimeException",
+          "Stream",
+          "Supplier",
+          "Throwable",
+          "UncheckedIOException",
+          "UndeclaredThrowableException",
+          "apache",
+          "commons",
+          "function",
+          "lang3",
+          "org"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\org\\apache\\commons\\lang3\\ClassUtils.java",
+        "class": "ClassUtils",
+        "cbo": 32,
+        "used_types": [
+          "ArrayDeque",
+          "ArrayList",
+          "AtomicReference",
+          "Boolean",
+          "Byte",
+          "Character",
+          "Class",
+          "ClassLoader",
+          "ClassNotFoundException",
+          "Comparator",
+          "Deque",
+          "Double",
+          "Float",
+          "HashMap",
+          "HashSet",
+          "IllegalArgumentException",
+          "Integer",
+          "Interfaces",
+          "Iterable",
+          "Iterator",
+          "LinkedHashSet",
+          "List",
+          "Long",
+          "Map",
+          "Method",
+          "NoSuchMethodException",
+          "Object",
+          "Set",
+          "Short",
+          "String",
+          "StringBuilder",
+          "UnsupportedOperationException"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\org\\apache\\commons\\lang3\\reflect\\MethodUtils.java",
+        "class": "MethodUtils",
+        "cbo": 25,
+        "used_types": [
+          "A",
+          "Annotation",
+          "ArrayList",
+          "Class",
+          "Comparator",
+          "Executable",
+          "IllegalArgumentException",
+          "IllegalStateException",
+          "Integer",
+          "Interfaces",
+          "Iterator",
+          "LinkedHashSet",
+          "List",
+          "Map",
+          "Method",
+          "NoSuchMethodException",
+          "Object",
+          "Set",
+          "String",
+          "TreeMap",
+          "Type",
+          "TypeVariable",
+          "java",
+          "lang",
+          "reflect"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\org\\apache\\commons\\lang3\\reflect\\TypeUtils.java",
+        "class": "TypeUtils",
+        "cbo": 25,
+        "used_types": [
+          "AppendableJoiner",
+          "Builder",
+          "Class",
+          "Entry",
+          "GenericArrayType",
+          "GenericArrayTypeImpl",
+          "GenericDeclaration",
+          "HashMap",
+          "HashSet",
+          "IllegalArgumentException",
+          "IllegalStateException",
+          "List",
+          "Map",
+          "Object",
+          "ParameterizedType",
+          "ParameterizedTypeImpl",
+          "Set",
+          "String",
+          "StringBuilder",
+          "Type",
+          "TypeVariable",
+          "Typed",
+          "WildcardType",
+          "WildcardTypeBuilder",
+          "WildcardTypeImpl"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\org\\apache\\commons\\lang3\\ObjectUtils.java",
+        "class": "ObjectUtils",
+        "cbo": 24,
+        "used_types": [
+          "Appendable",
+          "CharSequence",
+          "Class",
+          "CloneFailedException",
+          "Cloneable",
+          "Collection",
+          "Comparable",
+          "Comparator",
+          "Duration",
+          "Entry",
+          "HashMap",
+          "IllegalArgumentException",
+          "Map",
+          "MutableInt",
+          "Null",
+          "Object",
+          "Optional",
+          "Serializable",
+          "StrBuilder",
+          "String",
+          "StringBuffer",
+          "StringBuilder",
+          "Supplier",
+          "TreeSet"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\org\\apache\\commons\\lang3\\stream\\Streams.java",
+        "class": "Streams",
+        "cbo": 24,
+        "used_types": [
+          "A",
+          "AbstractSpliterator",
+          "ArrayCollector",
+          "BiConsumer",
+          "BinaryOperator",
+          "Characteristics",
+          "Class",
+          "Collection",
+          "Collector",
+          "Consumer",
+          "Enumeration",
+          "EnumerationSpliterator",
+          "FailableConsumer",
+          "FailableFunction",
+          "FailablePredicate",
+          "FailableStream",
+          "Function",
+          "IllegalStateException",
+          "Iterable",
+          "Iterator",
+          "List",
+          "Set",
+          "Stream",
+          "Supplier"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\DiffBuilder.java",
+        "class": "DiffBuilder",
+        "cbo": 22,
+        "used_types": [
+          "ArrayList",
+          "Boolean",
+          "Builder",
+          "Byte",
+          "Character",
+          "Class",
+          "Diff",
+          "DiffResult",
+          "Double",
+          "F",
+          "Float",
+          "Integer",
+          "List",
+          "Long",
+          "Object",
+          "SDiff",
+          "Serializable",
+          "SerializableSupplier",
+          "Short",
+          "String",
+          "Supplier",
+          "ToStringStyle"
+        ]
+      }
+    ]
+  },
+  "duplication": {
+    "duplicated_blocks": 495,
+    "total_occurrences": 2148,
+    "hotspots": [
+      {
+        "occurrences": 33,
+        "lines": 5,
+        "locations": [
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\AnnotationUtils.java",
+            106
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            8089
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\BooleanUtils.java",
+            105
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\CharSequenceUtils.java",
+            35
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\CharSequenceUtils.java",
+            325
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ClassUtils.java",
+            1490
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\Strings.java",
+            242
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\StringUtils.java",
+            3152
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\StringUtils.java",
+            3183
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\StringUtils.java",
+            3219
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\StringUtils.java",
+            3254
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\StringUtils.java",
+            3288
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\StringUtils.java",
+            3323
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\StringUtils.java",
+            3358
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\StringUtils.java",
+            3393
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\StringUtils.java",
+            3502
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\StringUtils.java",
+            3528
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\StringUtils.java",
+            3737
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\StringUtils.java",
+            3775
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\StringUtils.java",
+            3813
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\SystemUtils.java",
+            2460
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\math\\NumberUtils.java",
+            550
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\reflect\\MemberUtils.java",
+            265
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\reflect\\TypeUtils.java",
+            513
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\reflect\\TypeUtils.java",
+            1118
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\reflect\\TypeUtils.java",
+            1267
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\text\\StrBuilder.java",
+            1838
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\text\\StrBuilder.java",
+            1890
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\text\\StrBuilder.java",
+            1916
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\text\\StrBuilder.java",
+            2892
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\text\\StrTokenizer.java",
+            623
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\text\\WordUtils.java",
+            203
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\time\\FastDateParser.java",
+            1075
+          ]
+        ],
+        "sample": "return false;\n}\n}\nreturn true;\n}"
+      },
+      {
+        "occurrences": 21,
+        "lines": 5,
+        "locations": [
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2701
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2741
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2783
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2842
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2875
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2917
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2957
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2997
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            3086
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            3104
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            4129
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            4172
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            4217
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            4276
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            4309
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            4352
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            4395
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            4438
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            4532
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\Strings.java",
+            163
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\Strings.java",
+            187
+          ]
+        ],
+        "sample": "return i;\n}\n}\nreturn INDEX_NOT_FOUND;\n}"
+      },
+      {
+        "occurrences": 21,
+        "lines": 5,
+        "locations": [
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\CompareToBuilder.java",
+            442
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\CompareToBuilder.java",
+            472
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\CompareToBuilder.java",
+            528
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\CompareToBuilder.java",
+            584
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\CompareToBuilder.java",
+            645
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\CompareToBuilder.java",
+            706
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\CompareToBuilder.java",
+            762
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\CompareToBuilder.java",
+            818
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\CompareToBuilder.java",
+            891
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\CompareToBuilder.java",
+            977
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\CompareToBuilder.java",
+            1033
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\EqualsBuilder.java",
+            419
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\EqualsBuilder.java",
+            464
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\EqualsBuilder.java",
+            509
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\EqualsBuilder.java",
+            560
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\EqualsBuilder.java",
+            611
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\EqualsBuilder.java",
+            656
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\EqualsBuilder.java",
+            703
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\EqualsBuilder.java",
+            735
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\EqualsBuilder.java",
+            823
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\EqualsBuilder.java",
+            944
+          ]
+        ],
+        "sample": "return this;\n}\nif (lhs == rhs) {\nreturn this;\n}"
+      },
+      {
+        "occurrences": 15,
+        "lines": 5,
+        "locations": [
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2700
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2740
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2782
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2841
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2956
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2996
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            3085
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            4128
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            4171
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            4216
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            4275
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            4351
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            4394
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            4437
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            4531
+          ]
+        ],
+        "sample": "if (valueToFind == array[i]) {\nreturn i;\n}\n}\nreturn INDEX_NOT_FOUND;"
+      },
+      {
+        "occurrences": 15,
+        "lines": 5,
+        "locations": [
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\BooleanUtils.java",
+            342
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\CharSetUtils.java",
+            61
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\Strings.java",
+            121
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\Strings.java",
+            302
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\Strings.java",
+            639
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\Strings.java",
+            1459
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\StringUtils.java",
+            1380
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\StringUtils.java",
+            3431
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\StringUtils.java",
+            3463
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\StringUtils.java",
+            3596
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\reflect\\TypeUtils.java",
+            383
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\reflect\\TypeUtils.java",
+            975
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\reflect\\TypeUtils.java",
+            1029
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\reflect\\TypeUtils.java",
+            1039
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\text\\StrBuilder.java",
+            1631
+          ]
+        ],
+        "sample": "return true;\n}\n}\nreturn false;\n}"
+      },
+      {
+        "occurrences": 11,
+        "lines": 5,
+        "locations": [
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\CompareToBuilder.java",
+            441
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\CompareToBuilder.java",
+            471
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\CompareToBuilder.java",
+            527
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\CompareToBuilder.java",
+            583
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\CompareToBuilder.java",
+            644
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\CompareToBuilder.java",
+            705
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\CompareToBuilder.java",
+            761
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\CompareToBuilder.java",
+            817
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\CompareToBuilder.java",
+            890
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\CompareToBuilder.java",
+            976
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\CompareToBuilder.java",
+            1032
+          ]
+        ],
+        "sample": "if (comparison != 0) {\nreturn this;\n}\nif (lhs == rhs) {\nreturn this;"
+      },
+      {
+        "occurrences": 10,
+        "lines": 5,
+        "locations": [
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2239
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2285
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2330
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2396
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2432
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2477
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2522
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2567
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2612
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2657
+          ]
+        ],
+        "sample": "if (startIndex == INDEX_NOT_FOUND) {\nbreak;\n}\nbitSet.set(startIndex);\n++startIndex;"
+      },
+      {
+        "occurrences": 10,
+        "lines": 5,
+        "locations": [
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2240
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2286
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2331
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2397
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2433
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2478
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2523
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2568
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2613
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2658
+          ]
+        ],
+        "sample": "break;\n}\nbitSet.set(startIndex);\n++startIndex;\n}"
+      },
+      {
+        "occurrences": 10,
+        "lines": 5,
+        "locations": [
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2241
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2287
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2332
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2398
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2434
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2479
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2524
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2569
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2614
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2659
+          ]
+        ],
+        "sample": "}\nbitSet.set(startIndex);\n++startIndex;\n}\n}"
+      },
+      {
+        "occurrences": 10,
+        "lines": 5,
+        "locations": [
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2242
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2288
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2333
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2399
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2435
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2480
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2525
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2570
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2615
+          ],
+          [
+            "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayUtils.java",
+            2660
+          ]
+        ],
+        "sample": "bitSet.set(startIndex);\n++startIndex;\n}\n}\nreturn bitSet;"
+      }
+    ]
+  },
+  "dynamic": {
+    "status": "ok",
+    "detail": "Build executado com sucesso, mas o projeto n\u00e3o parece ser execut\u00e1vel (sem Spring Boot e sem main-class detect\u00e1vel). Benchmark n\u00e3o aplic\u00e1vel.",
+    "mode": "none",
+    "main_runtime_ms": null,
+    "endpoints": [],
+    "latency_growth_pct": {}
+  },
+  "coverage": {
+    "status": "failed",
+    "detail": "Falha rodando testes:\nuntime.java:54)\n\tat org.jacoco.agent.rt.internal_aeaf9ab.PreMain.premain(PreMain.java:50)\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\n\t... 3 more\nCaused by: java.lang.LinkageError: loader 'bootstrap' attempted duplicate class definition for java.lang.$JaCoCo. (java.lang.$JaCoCo is in module java.base of loader 'bootstrap')\n\tat java.base/java.lang.ClassLoader.defineClass0(Native Method)\n\tat java.base/java.lang.System$1.defineClass(System.java:2051)\n\tat java.base/java.lang.invoke.MethodHandles$Lookup$ClassDefiner.defineClass(MethodHandles.java:2354)\n\tat java.base/java.lang.invoke.MethodHandles$Lookup$ClassDefiner.defineClass(MethodHandles.java:2329)\n\tat java.base/java.lang.invoke.MethodHandles$Lookup.defineClass(MethodHandles.java:1753)\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\n\t... 8 more\n*** java.lang.instrument ASSERTION FAILED ***: \"!errorOutstanding\" with message Outstanding error when calling method in invokeJavaAgentMainMethod at s\\src\\java.instrument\\share\\native\\libinstrument\\JPLISAgent.c line: 627\n*** java.lang.instrument ASSERTION FAILED ***: \"success\" with message invokeJavaAgentMainMethod failed at s\\src\\java.instrument\\share\\native\\libinstrument\\JPLISAgent.c line: 466\n*** java.lang.instrument ASSERTION FAILED ***: \"result\" with message agent load/premain call failed at s\\src\\java.instrument\\share\\native\\libinstrument\\JPLISAgent.c line: 429\n",
+    "overall_pct": 0.0,
+    "covered_lines": 0,
+    "missed_lines": 0,
+    "worst_files": []
+  },
+  "scores": [
+    {
+      "name": "Manutenibilidade",
+      "score": 73.0,
+      "verdict": "atencao",
+      "rationale": "Complexidade m\u00e9dia 1.5 (m\u00e1x 35); CBO m\u00e9dio 6.5 (m\u00e1x 40); 495 blocos duplicados (~4.82 por KLOC)."
+    },
+    {
+      "name": "Confiabilidade",
+      "score": 0.0,
+      "verdict": "nao_avaliado",
+      "rationale": "N\u00e3o foi poss\u00edvel medir cobertura (Falha rodando testes:\nuntime.java:54)\n\tat org.jacoco.agent.rt.internal_aeaf9ab.PreMain.premain(PreMain.java:50)\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\n\t... 3 more\nCaused by: java.lang.LinkageError: loader 'bootstrap' attempted duplicate class definition for java.lang.$JaCoCo. (java.lang.$JaCoCo is in module java.base of loader 'bootstrap')\n\tat java.base/java.lang.ClassLoader.defineClass0(Native Method)\n\tat java.base/java.lang.System$1.defineClass(System.java:2051)\n\tat java.base/java.lang.invoke.MethodHandles$Lookup$ClassDefiner.defineClass(MethodHandles.java:2354)\n\tat java.base/java.lang.invoke.MethodHandles$Lookup$ClassDefiner.defineClass(MethodHandles.java:2329)\n\tat java.base/java.lang.invoke.MethodHandles$Lookup.defineClass(MethodHandles.java:1753)\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\n\t... 8 more\n*** java.lang.instrument ASSERTION FAILED ***: \"!errorOutstanding\" with message Outstanding error when calling method in invokeJavaAgentMainMethod at s\\src\\java.instrument\\share\\native\\libinstrument\\JPLISAgent.c line: 627\n*** java.lang.instrument ASSERTION FAILED ***: \"success\" with message invokeJavaAgentMainMethod failed at s\\src\\java.instrument\\share\\native\\libinstrument\\JPLISAgent.c line: 466\n*** java.lang.instrument ASSERTION FAILED ***: \"result\" with message agent load/premain call failed at s\\src\\java.instrument\\share\\native\\libinstrument\\JPLISAgent.c line: 429\n)."
+    },
+    {
+      "name": "Efici\u00eancia de Desempenho",
+      "score": 70.0,
+      "verdict": "atencao",
+      "rationale": "Build executado, mas sem endpoints carregados para medir lat\u00eancia."
+    }
+  ],
+  "overall": {
+    "score": 71.5,
+    "verdict": "atencao",
+    "narrative": "Este c\u00f3digo atende aos crit\u00e9rios m\u00ednimos da ISO 25010 nas dimens\u00f5es avaliadas."
+  },
+  "per_file": [
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\RandomStringUtils.java",
+      "methods": 45,
+      "cc_total": 81,
+      "cc_max": 35,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\ToStringStyle.java",
+      "methods": 148,
+      "cc_total": 231,
+      "cc_max": 25,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\math\\NumberUtils.java",
+      "methods": 68,
+      "cc_total": 145,
+      "cc_max": 25,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\time\\DurationFormatUtils.java",
+      "methods": 20,
+      "cc_total": 77,
+      "cc_max": 22,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\time\\DateUtils.java",
+      "methods": 71,
+      "cc_total": 106,
+      "cc_max": 21,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\ClassUtils.java",
+      "methods": 59,
+      "cc_total": 136,
+      "cc_max": 18,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\CharSequenceUtils.java",
+      "methods": 9,
+      "cc_total": 54,
+      "cc_max": 17,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\StringUtils.java",
+      "methods": 245,
+      "cc_total": 612,
+      "cc_max": 15,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\text\\StrSubstitutor.java",
+      "methods": 55,
+      "cc_total": 94,
+      "cc_max": 15,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\time\\FastDatePrinter.java",
+      "methods": 97,
+      "cc_total": 145,
+      "cc_max": 13,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\reflect\\TypeUtils.java",
+      "methods": 81,
+      "cc_total": 226,
+      "cc_max": 12,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\text\\WordUtils.java",
+      "methods": 15,
+      "cc_total": 44,
+      "cc_max": 12,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\BooleanUtils.java",
+      "methods": 47,
+      "cc_total": 98,
+      "cc_max": 11,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\DiffBuilder.java",
+      "methods": 37,
+      "cc_total": 48,
+      "cc_max": 11,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\AnnotationUtils.java",
+      "methods": 10,
+      "cc_total": 44,
+      "cc_max": 10,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\Conversion.java",
+      "methods": 43,
+      "cc_total": 135,
+      "cc_max": 10,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\LocaleUtils.java",
+      "methods": 21,
+      "cc_total": 44,
+      "cc_max": 10,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\EqualsBuilder.java",
+      "methods": 45,
+      "cc_total": 118,
+      "cc_max": 10,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\reflect\\MethodUtils.java",
+      "methods": 34,
+      "cc_total": 69,
+      "cc_max": 10,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\text\\translate\\NumericEntityUnescaper.java",
+      "methods": 3,
+      "cc_total": 13,
+      "cc_max": 10,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\CompareToBuilder.java",
+      "methods": 39,
+      "cc_total": 114,
+      "cc_max": 9,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\HashCodeBuilder.java",
+      "methods": 43,
+      "cc_total": 69,
+      "cc_max": 9,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\math\\Fraction.java",
+      "methods": 36,
+      "cc_total": 96,
+      "cc_max": 8,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\text\\StrTokenizer.java",
+      "methods": 64,
+      "cc_total": 96,
+      "cc_max": 8,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\ObjectUtils.java",
+      "methods": 54,
+      "cc_total": 78,
+      "cc_max": 7,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\compare\\ObjectToStringComparator.java",
+      "methods": 2,
+      "cc_total": 8,
+      "cc_max": 7,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\exception\\ExceptionUtils.java",
+      "methods": 42,
+      "cc_total": 74,
+      "cc_max": 7,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\text\\ExtendedMessageFormat.java",
+      "methods": 21,
+      "cc_total": 44,
+      "cc_max": 7,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\CharRange.java",
+      "methods": 19,
+      "cc_total": 37,
+      "cc_max": 6,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\CharSetUtils.java",
+      "methods": 9,
+      "cc_total": 22,
+      "cc_max": 6,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\Strings.java",
+      "methods": 46,
+      "cc_total": 98,
+      "cc_max": 6,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\time\\FastDateParser.java",
+      "methods": 59,
+      "cc_total": 94,
+      "cc_max": 6,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\CharSet.java",
+      "methods": 8,
+      "cc_total": 17,
+      "cc_max": 5,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\JavaVersion.java",
+      "methods": 8,
+      "cc_total": 14,
+      "cc_max": 5,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\Range.java",
+      "methods": 30,
+      "cc_total": 54,
+      "cc_max": 5,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\concurrent\\BasicThreadFactory.java",
+      "methods": 19,
+      "cc_total": 23,
+      "cc_max": 5,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\Failable.java",
+      "methods": 37,
+      "cc_total": 44,
+      "cc_max": 5,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\reflect\\FieldUtils.java",
+      "methods": 36,
+      "cc_total": 45,
+      "cc_max": 5,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\reflect\\MemberUtils.java",
+      "methods": 20,
+      "cc_total": 37,
+      "cc_max": 5,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\text\\translate\\CharSequenceTranslator.java",
+      "methods": 6,
+      "cc_total": 11,
+      "cc_max": 5,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\text\\translate\\UnicodeEscaper.java",
+      "methods": 8,
+      "cc_total": 12,
+      "cc_max": 5,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\StringEscapeUtils.java",
+      "methods": 19,
+      "cc_total": 24,
+      "cc_max": 4,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\concurrent\\MultiBackgroundInitializer.java",
+      "methods": 15,
+      "cc_total": 22,
+      "cc_max": 4,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\concurrent\\TimedSemaphore.java",
+      "methods": 27,
+      "cc_total": 36,
+      "cc_max": 4,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\exception\\DefaultExceptionContext.java",
+      "methods": 9,
+      "cc_total": 12,
+      "cc_max": 4,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\mutable\\MutableObject.java",
+      "methods": 7,
+      "cc_total": 10,
+      "cc_max": 4,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\reflect\\ConstructorUtils.java",
+      "methods": 9,
+      "cc_total": 15,
+      "cc_max": 4,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\reflect\\InheritanceUtils.java",
+      "methods": 2,
+      "cc_total": 5,
+      "cc_max": 4,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\text\\translate\\LookupTranslator.java",
+      "methods": 2,
+      "cc_total": 8,
+      "cc_max": 4,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\text\\translate\\NumericEntityEscaper.java",
+      "methods": 7,
+      "cc_total": 10,
+      "cc_max": 4,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\text\\translate\\OctalUnescaper.java",
+      "methods": 3,
+      "cc_total": 6,
+      "cc_max": 4,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\text\\translate\\UnicodeUnescaper.java",
+      "methods": 2,
+      "cc_total": 5,
+      "cc_max": 4,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\time\\AbstractFormatCache.java",
+      "methods": 13,
+      "cc_total": 18,
+      "cc_max": 4,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\time\\FastTimeZone.java",
+      "methods": 6,
+      "cc_total": 9,
+      "cc_max": 4,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\AppendableJoiner.java",
+      "methods": 18,
+      "cc_total": 22,
+      "cc_max": 3,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\CachedRandomBits.java",
+      "methods": 2,
+      "cc_total": 5,
+      "cc_max": 3,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\SystemUtils.java",
+      "methods": 23,
+      "cc_total": 28,
+      "cc_max": 3,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\AbstractReflection.java",
+      "methods": 13,
+      "cc_total": 16,
+      "cc_max": 3,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\IDKey.java",
+      "methods": 3,
+      "cc_total": 5,
+      "cc_max": 3,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\concurrent\\AtomicInitializer.java",
+      "methods": 9,
+      "cc_total": 11,
+      "cc_max": 3,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\concurrent\\BackgroundInitializer.java",
+      "methods": 21,
+      "cc_total": 27,
+      "cc_max": 3,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\concurrent\\ConcurrentUtils.java",
+      "methods": 18,
+      "cc_total": 25,
+      "cc_max": 3,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\concurrent\\ConstantInitializer.java",
+      "methods": 7,
+      "cc_total": 9,
+      "cc_max": 3,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\concurrent\\LazyInitializer.java",
+      "methods": 8,
+      "cc_total": 10,
+      "cc_max": 3,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\concurrent\\ThresholdCircuitBreaker.java",
+      "methods": 5,
+      "cc_total": 7,
+      "cc_max": 3,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\event\\EventUtils.java",
+      "methods": 6,
+      "cc_total": 8,
+      "cc_max": 3,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\math\\IEEE754rUtils.java",
+      "methods": 13,
+      "cc_total": 21,
+      "cc_max": 3,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\reflect\\TypeLiteral.java",
+      "methods": 5,
+      "cc_total": 7,
+      "cc_max": 3,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\text\\StrMatcher.java",
+      "methods": 27,
+      "cc_total": 34,
+      "cc_max": 3,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\time\\GmtTimeZone.java",
+      "methods": 11,
+      "cc_total": 15,
+      "cc_max": 3,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\time\\StopWatch.java",
+      "methods": 46,
+      "cc_total": 60,
+      "cc_max": 3,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\tuple\\Pair.java",
+      "methods": 16,
+      "cc_total": 18,
+      "cc_max": 3,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\tuple\\Triple.java",
+      "methods": 12,
+      "cc_total": 14,
+      "cc_max": 3,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\util\\FluentBitSet.java",
+      "methods": 44,
+      "cc_total": 46,
+      "cc_max": 3,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\ArchUtils.java",
+      "methods": 15,
+      "cc_total": 16,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\ArrayFill.java",
+      "methods": 15,
+      "cc_total": 26,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\ArraySorter.java",
+      "methods": 10,
+      "cc_total": 19,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\AutoCloseables.java",
+      "methods": 7,
+      "cc_total": 11,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\CharEncoding.java",
+      "methods": 2,
+      "cc_total": 3,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\CharUtils.java",
+      "methods": 26,
+      "cc_total": 28,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\ClassLoaderUtils.java",
+      "methods": 6,
+      "cc_total": 7,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\EnumUtils.java",
+      "methods": 23,
+      "cc_total": 27,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\Functions.java",
+      "methods": 34,
+      "cc_total": 35,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\RandomUtils.java",
+      "methods": 29,
+      "cc_total": 33,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\RegExUtils.java",
+      "methods": 21,
+      "cc_total": 26,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\RuntimeEnvironment.java",
+      "methods": 5,
+      "cc_total": 6,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\SerializationUtils.java",
+      "methods": 9,
+      "cc_total": 11,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\Streams.java",
+      "methods": 22,
+      "cc_total": 23,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\SystemProperties.java",
+      "methods": 205,
+      "cc_total": 206,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\ThreadUtils.java",
+      "methods": 35,
+      "cc_total": 39,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\Validate.java",
+      "methods": 54,
+      "cc_total": 91,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\DiffResult.java",
+      "methods": 9,
+      "cc_total": 10,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\MultilineRecursiveToStringStyle.java",
+      "methods": 14,
+      "cc_total": 15,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\RecursiveToStringStyle.java",
+      "methods": 4,
+      "cc_total": 5,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\ReflectionDiffBuilder.java",
+      "methods": 16,
+      "cc_total": 20,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\ToStringBuilder.java",
+      "methods": 70,
+      "cc_total": 73,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\concurrent\\AbstractCircuitBreaker.java",
+      "methods": 12,
+      "cc_total": 13,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\concurrent\\AbstractConcurrentInitializer.java",
+      "methods": 11,
+      "cc_total": 13,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\concurrent\\AtomicSafeInitializer.java",
+      "methods": 9,
+      "cc_total": 10,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\concurrent\\EventCountCircuitBreaker.java",
+      "methods": 30,
+      "cc_total": 32,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\concurrent\\Memoizer.java",
+      "methods": 6,
+      "cc_total": 7,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\event\\EventListenerSupport.java",
+      "methods": 19,
+      "cc_total": 20,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\exception\\ContextedException.java",
+      "methods": 14,
+      "cc_total": 15,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\exception\\ContextedRuntimeException.java",
+      "methods": 14,
+      "cc_total": 15,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\Consumers.java",
+      "methods": 3,
+      "cc_total": 4,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableConsumer.java",
+      "methods": 4,
+      "cc_total": 5,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\mutable\\MutableBoolean.java",
+      "methods": 16,
+      "cc_total": 17,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\mutable\\MutableByte.java",
+      "methods": 31,
+      "cc_total": 32,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\mutable\\MutableInt.java",
+      "methods": 30,
+      "cc_total": 31,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\mutable\\MutableLong.java",
+      "methods": 30,
+      "cc_total": 31,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\mutable\\MutableShort.java",
+      "methods": 31,
+      "cc_total": 32,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\reflect\\AccessibleObjects.java",
+      "methods": 2,
+      "cc_total": 3,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\stream\\Streams.java",
+      "methods": 43,
+      "cc_total": 44,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\text\\FormattableUtils.java",
+      "methods": 6,
+      "cc_total": 7,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\text\\StrLookup.java",
+      "methods": 8,
+      "cc_total": 9,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\text\\translate\\AggregateTranslator.java",
+      "methods": 2,
+      "cc_total": 3,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\time\\CalendarUtils.java",
+      "methods": 19,
+      "cc_total": 20,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\time\\DurationUtils.java",
+      "methods": 17,
+      "cc_total": 18,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\time\\FastDateFormat.java",
+      "methods": 42,
+      "cc_total": 43,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\tuple\\MutablePair.java",
+      "methods": 12,
+      "cc_total": 13,
+      "cc_max": 2,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\BitField.java",
+      "methods": 27,
+      "cc_total": 27,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\Charsets.java",
+      "methods": 3,
+      "cc_total": 3,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\ClassPathUtils.java",
+      "methods": 7,
+      "cc_total": 7,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\DoubleRange.java",
+      "methods": 4,
+      "cc_total": 4,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\IntegerRange.java",
+      "methods": 5,
+      "cc_total": 5,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\LongRange.java",
+      "methods": 5,
+      "cc_total": 5,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\NotImplementedException.java",
+      "methods": 8,
+      "cc_total": 8,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\NumberRange.java",
+      "methods": 1,
+      "cc_total": 1,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\SerializationException.java",
+      "methods": 4,
+      "cc_total": 4,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\arch\\Processor.java",
+      "methods": 13,
+      "cc_total": 13,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\AbstractSupplier.java",
+      "methods": 2,
+      "cc_total": 2,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\Builder.java",
+      "methods": 1,
+      "cc_total": 1,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\Diff.java",
+      "methods": 6,
+      "cc_total": 6,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\Diffable.java",
+      "methods": 1,
+      "cc_total": 1,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\Reflection.java",
+      "methods": 1,
+      "cc_total": 1,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\StandardToStringStyle.java",
+      "methods": 41,
+      "cc_total": 41,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\compare\\ComparableUtils.java",
+      "methods": 20,
+      "cc_total": 20,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\concurrent\\AbstractFutureProxy.java",
+      "methods": 7,
+      "cc_total": 7,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\concurrent\\CallableBackgroundInitializer.java",
+      "methods": 5,
+      "cc_total": 5,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\concurrent\\CircuitBreaker.java",
+      "methods": 6,
+      "cc_total": 6,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\concurrent\\CircuitBreakingException.java",
+      "methods": 4,
+      "cc_total": 4,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\concurrent\\Computable.java",
+      "methods": 1,
+      "cc_total": 1,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\concurrent\\ConcurrentException.java",
+      "methods": 4,
+      "cc_total": 4,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\concurrent\\ConcurrentRuntimeException.java",
+      "methods": 3,
+      "cc_total": 3,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\concurrent\\FutureTasks.java",
+      "methods": 2,
+      "cc_total": 2,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\concurrent\\UncheckedExecutionException.java",
+      "methods": 1,
+      "cc_total": 1,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\concurrent\\UncheckedFuture.java",
+      "methods": 5,
+      "cc_total": 5,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\concurrent\\UncheckedFutureImpl.java",
+      "methods": 3,
+      "cc_total": 3,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\concurrent\\UncheckedTimeoutException.java",
+      "methods": 1,
+      "cc_total": 1,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\concurrent\\locks\\LockingVisitors.java",
+      "methods": 42,
+      "cc_total": 42,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\exception\\CloneFailedException.java",
+      "methods": 3,
+      "cc_total": 3,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\exception\\ExceptionContext.java",
+      "methods": 7,
+      "cc_total": 7,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\exception\\UncheckedException.java",
+      "methods": 1,
+      "cc_total": 1,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\exception\\UncheckedIllegalAccessException.java",
+      "methods": 1,
+      "cc_total": 1,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\exception\\UncheckedInterruptedException.java",
+      "methods": 1,
+      "cc_total": 1,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\exception\\UncheckedReflectiveOperationException.java",
+      "methods": 1,
+      "cc_total": 1,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\BooleanConsumer.java",
+      "methods": 3,
+      "cc_total": 3,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\ByteConsumer.java",
+      "methods": 3,
+      "cc_total": 3,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\ByteSupplier.java",
+      "methods": 1,
+      "cc_total": 1,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableBiConsumer.java",
+      "methods": 3,
+      "cc_total": 3,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableBiFunction.java",
+      "methods": 3,
+      "cc_total": 3,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableBiPredicate.java",
+      "methods": 6,
+      "cc_total": 6,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableBooleanSupplier.java",
+      "methods": 1,
+      "cc_total": 1,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableByteConsumer.java",
+      "methods": 3,
+      "cc_total": 3,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableByteSupplier.java",
+      "methods": 1,
+      "cc_total": 1,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableCallable.java",
+      "methods": 1,
+      "cc_total": 1,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableDoubleBinaryOperator.java",
+      "methods": 1,
+      "cc_total": 1,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableDoubleConsumer.java",
+      "methods": 3,
+      "cc_total": 3,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableDoubleFunction.java",
+      "methods": 2,
+      "cc_total": 2,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableDoublePredicate.java",
+      "methods": 6,
+      "cc_total": 6,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableDoubleSupplier.java",
+      "methods": 1,
+      "cc_total": 1,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableDoubleToIntFunction.java",
+      "methods": 2,
+      "cc_total": 2,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableDoubleToLongFunction.java",
+      "methods": 2,
+      "cc_total": 2,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableDoubleUnaryOperator.java",
+      "methods": 5,
+      "cc_total": 5,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableFunction.java",
+      "methods": 6,
+      "cc_total": 6,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableIntBinaryOperator.java",
+      "methods": 1,
+      "cc_total": 1,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableIntConsumer.java",
+      "methods": 3,
+      "cc_total": 3,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableIntFunction.java",
+      "methods": 2,
+      "cc_total": 2,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableIntPredicate.java",
+      "methods": 6,
+      "cc_total": 6,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableIntSupplier.java",
+      "methods": 1,
+      "cc_total": 1,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableIntToDoubleFunction.java",
+      "methods": 2,
+      "cc_total": 2,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableIntToFloatFunction.java",
+      "methods": 2,
+      "cc_total": 2,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableIntToLongFunction.java",
+      "methods": 2,
+      "cc_total": 2,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableIntUnaryOperator.java",
+      "methods": 5,
+      "cc_total": 5,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableLongBinaryOperator.java",
+      "methods": 1,
+      "cc_total": 1,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableLongConsumer.java",
+      "methods": 3,
+      "cc_total": 3,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableLongFunction.java",
+      "methods": 2,
+      "cc_total": 2,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableLongPredicate.java",
+      "methods": 6,
+      "cc_total": 6,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableLongSupplier.java",
+      "methods": 1,
+      "cc_total": 1,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableLongToDoubleFunction.java",
+      "methods": 2,
+      "cc_total": 2,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableLongToIntFunction.java",
+      "methods": 2,
+      "cc_total": 2,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableLongUnaryOperator.java",
+      "methods": 5,
+      "cc_total": 5,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableObjDoubleConsumer.java",
+      "methods": 2,
+      "cc_total": 2,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableObjIntConsumer.java",
+      "methods": 2,
+      "cc_total": 2,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableObjLongConsumer.java",
+      "methods": 2,
+      "cc_total": 2,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailablePredicate.java",
+      "methods": 6,
+      "cc_total": 6,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableRunnable.java",
+      "methods": 1,
+      "cc_total": 1,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableShortSupplier.java",
+      "methods": 1,
+      "cc_total": 1,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableSupplier.java",
+      "methods": 2,
+      "cc_total": 2,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableToBooleanFunction.java",
+      "methods": 2,
+      "cc_total": 2,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableToDoubleBiFunction.java",
+      "methods": 2,
+      "cc_total": 2,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableToDoubleFunction.java",
+      "methods": 2,
+      "cc_total": 2,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableToIntBiFunction.java",
+      "methods": 2,
+      "cc_total": 2,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableToIntFunction.java",
+      "methods": 2,
+      "cc_total": 2,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableToLongBiFunction.java",
+      "methods": 2,
+      "cc_total": 2,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\FailableToLongFunction.java",
+      "methods": 2,
+      "cc_total": 2,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\Functions.java",
+      "methods": 6,
+      "cc_total": 6,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\IntToCharFunction.java",
+      "methods": 1,
+      "cc_total": 1,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\MethodInvokers.java",
+      "methods": 13,
+      "cc_total": 13,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\Predicates.java",
+      "methods": 3,
+      "cc_total": 3,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\Suppliers.java",
+      "methods": 3,
+      "cc_total": 3,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\ToBooleanBiFunction.java",
+      "methods": 1,
+      "cc_total": 1,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\TriConsumer.java",
+      "methods": 2,
+      "cc_total": 2,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\TriFunction.java",
+      "methods": 2,
+      "cc_total": 2,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\mutable\\Mutable.java",
+      "methods": 3,
+      "cc_total": 3,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\mutable\\MutableDouble.java",
+      "methods": 32,
+      "cc_total": 32,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\mutable\\MutableFloat.java",
+      "methods": 32,
+      "cc_total": 32,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\reflect\\Typed.java",
+      "methods": 1,
+      "cc_total": 1,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\stream\\IntStreams.java",
+      "methods": 4,
+      "cc_total": 4,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\stream\\LangCollectors.java",
+      "methods": 12,
+      "cc_total": 12,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\text\\CompositeFormat.java",
+      "methods": 6,
+      "cc_total": 6,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\text\\FormatFactory.java",
+      "methods": 1,
+      "cc_total": 1,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\text\\translate\\CodePointTranslator.java",
+      "methods": 3,
+      "cc_total": 3,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\text\\translate\\EntityArrays.java",
+      "methods": 12,
+      "cc_total": 12,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\text\\translate\\JavaUnicodeEscaper.java",
+      "methods": 6,
+      "cc_total": 6,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\text\\translate\\UnicodeUnpairedSurrogateRemover.java",
+      "methods": 2,
+      "cc_total": 2,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\time\\DateFormatUtils.java",
+      "methods": 18,
+      "cc_total": 18,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\time\\DateParser.java",
+      "methods": 8,
+      "cc_total": 8,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\time\\DatePrinter.java",
+      "methods": 13,
+      "cc_total": 13,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\time\\ImmutableTimeZone.java",
+      "methods": 17,
+      "cc_total": 17,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\time\\TimeZones.java",
+      "methods": 4,
+      "cc_total": 4,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\tuple\\ImmutablePair.java",
+      "methods": 11,
+      "cc_total": 11,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\tuple\\ImmutableTriple.java",
+      "methods": 8,
+      "cc_total": 8,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\tuple\\MutableTriple.java",
+      "methods": 11,
+      "cc_total": 11,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\util\\IterableStringTokenizer.java",
+      "methods": 7,
+      "cc_total": 7,
+      "cc_max": 1,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\package-info.java",
+      "methods": 0,
+      "cc_total": 0,
+      "cc_max": 0,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\arch\\package-info.java",
+      "methods": 0,
+      "cc_total": 0,
+      "cc_max": 0,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\DiffExclude.java",
+      "methods": 0,
+      "cc_total": 0,
+      "cc_max": 0,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\EqualsExclude.java",
+      "methods": 0,
+      "cc_total": 0,
+      "cc_max": 0,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\HashCodeExclude.java",
+      "methods": 0,
+      "cc_total": 0,
+      "cc_max": 0,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\package-info.java",
+      "methods": 0,
+      "cc_total": 0,
+      "cc_max": 0,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\ToStringExclude.java",
+      "methods": 0,
+      "cc_total": 0,
+      "cc_max": 0,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\builder\\ToStringSummary.java",
+      "methods": 0,
+      "cc_total": 0,
+      "cc_max": 0,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\compare\\package-info.java",
+      "methods": 0,
+      "cc_total": 0,
+      "cc_max": 0,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\concurrent\\ConcurrentInitializer.java",
+      "methods": 0,
+      "cc_total": 0,
+      "cc_max": 0,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\concurrent\\package-info.java",
+      "methods": 0,
+      "cc_total": 0,
+      "cc_max": 0,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\concurrent\\locks\\package-info.java",
+      "methods": 0,
+      "cc_total": 0,
+      "cc_max": 0,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\event\\package-info.java",
+      "methods": 0,
+      "cc_total": 0,
+      "cc_max": 0,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\exception\\package-info.java",
+      "methods": 0,
+      "cc_total": 0,
+      "cc_max": 0,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\function\\package-info.java",
+      "methods": 0,
+      "cc_total": 0,
+      "cc_max": 0,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\math\\package-info.java",
+      "methods": 0,
+      "cc_total": 0,
+      "cc_max": 0,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\mutable\\package-info.java",
+      "methods": 0,
+      "cc_total": 0,
+      "cc_max": 0,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\reflect\\package-info.java",
+      "methods": 0,
+      "cc_total": 0,
+      "cc_max": 0,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\stream\\package-info.java",
+      "methods": 0,
+      "cc_total": 0,
+      "cc_max": 0,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\text\\package-info.java",
+      "methods": 0,
+      "cc_total": 0,
+      "cc_max": 0,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\text\\translate\\package-info.java",
+      "methods": 0,
+      "cc_total": 0,
+      "cc_max": 0,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\time\\package-info.java",
+      "methods": 0,
+      "cc_total": 0,
+      "cc_max": 0,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\tuple\\package-info.java",
+      "methods": 0,
+      "cc_total": 0,
+      "cc_max": 0,
+      "coverage_pct": null
+    },
+    {
+      "file": "src\\main\\java\\org\\apache\\commons\\lang3\\util\\package-info.java",
+      "methods": 0,
+      "cc_total": 0,
+      "cc_max": 0,
+      "coverage_pct": null
+    }
+  ]
+}

@@ -1,0 +1,3137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Auditoria ISO 25010 — https://github.com/apache/commons-lang.git</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --ink: #1d2733; --muted: #65788c;
+    --line: #e6ebf0; --ok: #16a34a; --warn: #d97706; --bad: #dc2626; --na: #6b7280;
+    --accent: #2563eb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+         color: var(--ink); background: var(--bg); }
+  header { background: linear-gradient(135deg, #1e293b, #0f172a); color: #fff;
+           padding: 32px 48px; }
+  header h1 { margin: 0 0 6px; font-size: 26px; font-weight: 600; }
+  header p { margin: 0; color: #94a3b8; font-size: 13px; }
+  main { padding: 32px 48px; max-width: 1200px; margin: 0 auto; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+          padding: 20px 22px; }
+  .card h3 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase;
+             letter-spacing: 0.04em; color: var(--muted); font-weight: 600; }
+  .score { font-size: 36px; font-weight: 700; line-height: 1; }
+  .verdict { display: inline-block; padding: 3px 10px; border-radius: 999px;
+             font-size: 12px; font-weight: 600; margin-top: 8px; }
+  .verdict.aprovado    { background: #dcfce7; color: var(--ok); }
+  .verdict.atencao     { background: #fef3c7; color: var(--warn); }
+  .verdict.reprovado   { background: #fee2e2; color: var(--bad); }
+  .verdict.nao_avaliado{ background: #e5e7eb; color: var(--na); }
+  .rationale { color: var(--muted); font-size: 13px; margin-top: 12px; line-height: 1.5; }
+  section { margin-top: 36px; }
+  section h2 { font-size: 18px; border-bottom: 2px solid var(--line);
+               padding-bottom: 8px; margin-bottom: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff;
+          border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+  th { background: #f9fafc; font-weight: 600; color: var(--muted);
+       text-transform: uppercase; font-size: 11px; letter-spacing: 0.04em; }
+  tr:last-child td { border-bottom: 0; }
+  .risk { display: inline-block; padding: 2px 8px; border-radius: 4px; font-weight: 600;
+          font-size: 11px; text-transform: uppercase; }
+  .risk.baixo      { background: #dcfce7; color: var(--ok); }
+  .risk.moderado   { background: #fef3c7; color: var(--warn); }
+  .risk.alto       { background: #fed7aa; color: #c2410c; }
+  .risk.muito_alto { background: #fee2e2; color: var(--bad); }
+  .verdict-banner { padding: 18px 24px; border-radius: 10px; margin-bottom: 24px;
+                    font-size: 15px; font-weight: 500; }
+  .verdict-banner.aprovado    { background: #dcfce7; border-left: 4px solid var(--ok); }
+  .verdict-banner.atencao     { background: #fef3c7; border-left: 4px solid var(--warn); }
+  .verdict-banner.reprovado   { background: #fee2e2; border-left: 4px solid var(--bad); }
+  .verdict-banner.nao_avaliado{ background: #e5e7eb; border-left: 4px solid var(--na); }
+  code { font-family: "JetBrains Mono", Menlo, monospace; font-size: 12px;
+         background: #f1f5f9; padding: 1px 5px; border-radius: 3px; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 6px;
+        overflow-x: auto; font-size: 12px; }
+  .badge-num { display: inline-block; min-width: 28px; padding: 2px 8px;
+               background: #eff6ff; color: var(--accent); border-radius: 4px;
+               font-weight: 600; text-align: center; }
+  footer { text-align: center; color: var(--muted); font-size: 12px;
+           padding: 32px; border-top: 1px solid var(--line); margin-top: 48px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Auditoria de Qualidade — ISO/IEC 25010</h1>
+  <p>Repositório: <strong>https://github.com/apache/commons-lang.git</strong> · Gerado em 25/05/2026 20:45:35</p>
+</header>
+
+<main>
+
+  <!-- SUMÁRIO EXECUTIVO -->
+  <div class="verdict-banner atencao">
+    Este código atende aos critérios mínimos da ISO 25010 nas dimensões avaliadas.
+    Pontuação geral: <strong>71.5/100</strong>
+  </div>
+
+  <div class="grid">
+    
+    <div class="card">
+      <h3>Manutenibilidade</h3>
+      <div class="score">73<span style="font-size:16px;color:var(--muted);">/100</span></div>
+      <span class="verdict atencao">atencao</span>
+      <p class="rationale">Complexidade média 1.5 (máx 35); CBO médio 6.5 (máx 40); 495 blocos duplicados (~4.82 por KLOC).</p>
+    </div>
+    
+    <div class="card">
+      <h3>Confiabilidade</h3>
+      <div class="score">0<span style="font-size:16px;color:var(--muted);">/100</span></div>
+      <span class="verdict nao_avaliado">nao avaliado</span>
+      <p class="rationale">Não foi possível medir cobertura (Falha rodando testes:
+untime.java:54)
+	at org.jacoco.agent.rt.internal_aeaf9ab.PreMain.premain(PreMain.java:50)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	... 3 more
+Caused by: java.lang.LinkageError: loader 'bootstrap' attempted duplicate class definition for java.lang.$JaCoCo. (java.lang.$JaCoCo is in module java.base of loader 'bootstrap')
+	at java.base/java.lang.ClassLoader.defineClass0(Native Method)
+	at java.base/java.lang.System$1.defineClass(System.java:2051)
+	at java.base/java.lang.invoke.MethodHandles$Lookup$ClassDefiner.defineClass(MethodHandles.java:2354)
+	at java.base/java.lang.invoke.MethodHandles$Lookup$ClassDefiner.defineClass(MethodHandles.java:2329)
+	at java.base/java.lang.invoke.MethodHandles$Lookup.defineClass(MethodHandles.java:1753)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	... 8 more
+*** java.lang.instrument ASSERTION FAILED ***: "!errorOutstanding" with message Outstanding error when calling method in invokeJavaAgentMainMethod at s\src\java.instrument\share\native\libinstrument\JPLISAgent.c line: 627
+*** java.lang.instrument ASSERTION FAILED ***: "success" with message invokeJavaAgentMainMethod failed at s\src\java.instrument\share\native\libinstrument\JPLISAgent.c line: 466
+*** java.lang.instrument ASSERTION FAILED ***: "result" with message agent load/premain call failed at s\src\java.instrument\share\native\libinstrument\JPLISAgent.c line: 429
+).</p>
+    </div>
+    
+    <div class="card">
+      <h3>Eficiência de Desempenho</h3>
+      <div class="score">70<span style="font-size:16px;color:var(--muted);">/100</span></div>
+      <span class="verdict atencao">atencao</span>
+      <p class="rationale">Build executado, mas sem endpoints carregados para medir latência.</p>
+    </div>
+    
+  </div>
+
+  <!-- INVENTÁRIO -->
+  <section>
+    <h2>Visão Geral do Projeto</h2>
+    <table>
+      <tr><th>Arquivos Java analisados</th><td>262</td></tr>
+      <tr><th>Total de classes</th><td>280</td></tr>
+      <tr><th>Total de métodos</th><td>3847</td></tr>
+      <tr><th>Linhas de código (LOC)</th><td>102625</td></tr>
+      <tr><th>Arquivos de teste</th><td>355</td></tr>
+    </table>
+  </section>
+
+  <!-- COMPLEXIDADE -->
+  <section>
+    <h2>Módulo I — Complexidade Ciclomática (McCabe)</h2>
+    <p class="rationale">
+      Média: <span class="badge-num">1.55</span> ·
+      Máxima: <span class="badge-num">35</span> ·
+      Distribuição:
+      <span class="risk baixo">3829 baixo</span>
+      <span class="risk moderado">13 moderado</span>
+      <span class="risk alto">5 alto</span>
+      <span class="risk muito_alto">0 muito alto</span>
+    </p>
+    
+    <table>
+      <thead><tr><th>Arquivo</th><th>Classe</th><th>Método</th><th>CC</th><th>Risco</th></tr></thead>
+      <tbody>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\RandomStringUtils.java</code></td>
+          <td>RandomStringUtils</td>
+          <td>random</td>
+          <td><strong>35</strong></td>
+          <td><span class="risk alto">alto</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\builder\ToStringStyle.java</code></td>
+          <td>ToStringStyle</td>
+          <td>appendInternal</td>
+          <td><strong>25</strong></td>
+          <td><span class="risk alto">alto</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\math\NumberUtils.java</code></td>
+          <td>NumberUtils</td>
+          <td>createNumber</td>
+          <td><strong>25</strong></td>
+          <td><span class="risk alto">alto</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\time\DurationFormatUtils.java</code></td>
+          <td>DurationFormatUtils</td>
+          <td>format</td>
+          <td><strong>22</strong></td>
+          <td><span class="risk alto">alto</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\time\DateUtils.java</code></td>
+          <td>DateUtils</td>
+          <td>modify</td>
+          <td><strong>21</strong></td>
+          <td><span class="risk alto">alto</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\ClassUtils.java</code></td>
+          <td>ClassUtils</td>
+          <td>isAssignable</td>
+          <td><strong>18</strong></td>
+          <td><span class="risk moderado">moderado</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\CharSequenceUtils.java</code></td>
+          <td>CharSequenceUtils</td>
+          <td>lastIndexOf</td>
+          <td><strong>17</strong></td>
+          <td><span class="risk moderado">moderado</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\StringUtils.java</code></td>
+          <td>StringUtils</td>
+          <td>splitWorker</td>
+          <td><strong>15</strong></td>
+          <td><span class="risk moderado">moderado</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\text\StrSubstitutor.java</code></td>
+          <td>StrSubstitutor</td>
+          <td>substitute</td>
+          <td><strong>15</strong></td>
+          <td><span class="risk moderado">moderado</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\StringUtils.java</code></td>
+          <td>StringUtils</td>
+          <td>replaceEach</td>
+          <td><strong>14</strong></td>
+          <td><span class="risk moderado">moderado</span></td>
+        </tr>
+        
+      </tbody>
+    </table>
+    
+  </section>
+
+  <!-- CBO -->
+  <section>
+    <h2>Módulo I — Acoplamento entre Objetos (CBO)</h2>
+    <p class="rationale">
+      Classes analisadas: <span class="badge-num">280</span> ·
+      CBO médio: <span class="badge-num">6.49</span> ·
+      CBO máximo: <span class="badge-num">40</span>
+    </p>
+    
+    <table>
+      <thead><tr><th>Arquivo</th><th>Classe</th><th>CBO</th><th>Tipos referenciados (amostra)</th></tr></thead>
+      <tbody>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\time\FastDatePrinter.java</code></td>
+          <td>FastDatePrinter</td>
+          <td><strong>40</strong></td>
+          <td><code>Appendable, ArrayList, B, Calendar, CharacterLiteral, ConcurrentHashMap, ConcurrentMap, Date, …</code></td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\Failable.java</code></td>
+          <td>Failable</td>
+          <td><strong>39</strong></td>
+          <td><code>BiConsumer, BiFunction, BiPredicate, Callable, Collection, Consumer, E1, E2, …</code></td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\time\FastDateParser.java</code></td>
+          <td>FastDateParser</td>
+          <td><strong>38</strong></td>
+          <td><code>ArrayList, Calendar, CaseInsensitiveTextStrategy, Comparator, ConcurrentHashMap, ConcurrentMap, CopyQuotedStrategy, Date, …</code></td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\Functions.java</code></td>
+          <td>Functions</td>
+          <td><strong>36</strong></td>
+          <td><code>BiConsumer, BiFunction, BiPredicate, Callable, Collection, Consumer, FailableBiConsumer, FailableBiFunction, …</code></td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\ClassUtils.java</code></td>
+          <td>ClassUtils</td>
+          <td><strong>32</strong></td>
+          <td><code>ArrayDeque, ArrayList, AtomicReference, Boolean, Byte, Character, Class, ClassLoader, …</code></td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\reflect\MethodUtils.java</code></td>
+          <td>MethodUtils</td>
+          <td><strong>25</strong></td>
+          <td><code>A, Annotation, ArrayList, Class, Comparator, Executable, IllegalArgumentException, IllegalStateException, …</code></td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\reflect\TypeUtils.java</code></td>
+          <td>TypeUtils</td>
+          <td><strong>25</strong></td>
+          <td><code>AppendableJoiner, Builder, Class, Entry, GenericArrayType, GenericArrayTypeImpl, GenericDeclaration, HashMap, …</code></td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\ObjectUtils.java</code></td>
+          <td>ObjectUtils</td>
+          <td><strong>24</strong></td>
+          <td><code>Appendable, CharSequence, Class, CloneFailedException, Cloneable, Collection, Comparable, Comparator, …</code></td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\stream\Streams.java</code></td>
+          <td>Streams</td>
+          <td><strong>24</strong></td>
+          <td><code>A, AbstractSpliterator, ArrayCollector, BiConsumer, BinaryOperator, Characteristics, Class, Collection, …</code></td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\builder\DiffBuilder.java</code></td>
+          <td>DiffBuilder</td>
+          <td><strong>22</strong></td>
+          <td><code>ArrayList, Boolean, Builder, Byte, Character, Class, Diff, DiffResult, …</code></td>
+        </tr>
+        
+      </tbody>
+    </table>
+    
+  </section>
+
+  <!-- DUPLICAÇÃO -->
+  <section>
+    <h2>Módulo I — Duplicação de Código</h2>
+    <p class="rationale">
+      Blocos duplicados (≥5 linhas): <span class="badge-num">495</span> ·
+      Ocorrências totais: <span class="badge-num">2148</span>
+    </p>
+    
+    <table>
+      <thead><tr><th>#</th><th>Ocorrências</th><th>Linhas</th><th>Locais (amostra)</th></tr></thead>
+      <tbody>
+        
+        <tr>
+          <td>1</td>
+          <td><strong>33</strong></td>
+          <td>5</td>
+          <td>
+            
+              <code>src\main\java\org\apache\commons\lang3\AnnotationUtils.java:106</code> · 
+            
+              <code>src\main\java\org\apache\commons\lang3\ArrayUtils.java:8089</code> · 
+            
+              <code>src\main\java\org\apache\commons\lang3\BooleanUtils.java:105</code>
+            
+             <em>(+30)</em>
+          </td>
+        </tr>
+        
+        <tr>
+          <td>2</td>
+          <td><strong>21</strong></td>
+          <td>5</td>
+          <td>
+            
+              <code>src\main\java\org\apache\commons\lang3\ArrayUtils.java:2701</code> · 
+            
+              <code>src\main\java\org\apache\commons\lang3\ArrayUtils.java:2741</code> · 
+            
+              <code>src\main\java\org\apache\commons\lang3\ArrayUtils.java:2783</code>
+            
+             <em>(+18)</em>
+          </td>
+        </tr>
+        
+        <tr>
+          <td>3</td>
+          <td><strong>21</strong></td>
+          <td>5</td>
+          <td>
+            
+              <code>src\main\java\org\apache\commons\lang3\builder\CompareToBuilder.java:442</code> · 
+            
+              <code>src\main\java\org\apache\commons\lang3\builder\CompareToBuilder.java:472</code> · 
+            
+              <code>src\main\java\org\apache\commons\lang3\builder\CompareToBuilder.java:528</code>
+            
+             <em>(+18)</em>
+          </td>
+        </tr>
+        
+        <tr>
+          <td>4</td>
+          <td><strong>15</strong></td>
+          <td>5</td>
+          <td>
+            
+              <code>src\main\java\org\apache\commons\lang3\ArrayUtils.java:2700</code> · 
+            
+              <code>src\main\java\org\apache\commons\lang3\ArrayUtils.java:2740</code> · 
+            
+              <code>src\main\java\org\apache\commons\lang3\ArrayUtils.java:2782</code>
+            
+             <em>(+12)</em>
+          </td>
+        </tr>
+        
+        <tr>
+          <td>5</td>
+          <td><strong>15</strong></td>
+          <td>5</td>
+          <td>
+            
+              <code>src\main\java\org\apache\commons\lang3\BooleanUtils.java:342</code> · 
+            
+              <code>src\main\java\org\apache\commons\lang3\CharSetUtils.java:61</code> · 
+            
+              <code>src\main\java\org\apache\commons\lang3\Strings.java:121</code>
+            
+             <em>(+12)</em>
+          </td>
+        </tr>
+        
+        <tr>
+          <td>6</td>
+          <td><strong>11</strong></td>
+          <td>5</td>
+          <td>
+            
+              <code>src\main\java\org\apache\commons\lang3\builder\CompareToBuilder.java:441</code> · 
+            
+              <code>src\main\java\org\apache\commons\lang3\builder\CompareToBuilder.java:471</code> · 
+            
+              <code>src\main\java\org\apache\commons\lang3\builder\CompareToBuilder.java:527</code>
+            
+             <em>(+8)</em>
+          </td>
+        </tr>
+        
+        <tr>
+          <td>7</td>
+          <td><strong>10</strong></td>
+          <td>5</td>
+          <td>
+            
+              <code>src\main\java\org\apache\commons\lang3\ArrayUtils.java:2239</code> · 
+            
+              <code>src\main\java\org\apache\commons\lang3\ArrayUtils.java:2285</code> · 
+            
+              <code>src\main\java\org\apache\commons\lang3\ArrayUtils.java:2330</code>
+            
+             <em>(+7)</em>
+          </td>
+        </tr>
+        
+        <tr>
+          <td>8</td>
+          <td><strong>10</strong></td>
+          <td>5</td>
+          <td>
+            
+              <code>src\main\java\org\apache\commons\lang3\ArrayUtils.java:2240</code> · 
+            
+              <code>src\main\java\org\apache\commons\lang3\ArrayUtils.java:2286</code> · 
+            
+              <code>src\main\java\org\apache\commons\lang3\ArrayUtils.java:2331</code>
+            
+             <em>(+7)</em>
+          </td>
+        </tr>
+        
+        <tr>
+          <td>9</td>
+          <td><strong>10</strong></td>
+          <td>5</td>
+          <td>
+            
+              <code>src\main\java\org\apache\commons\lang3\ArrayUtils.java:2241</code> · 
+            
+              <code>src\main\java\org\apache\commons\lang3\ArrayUtils.java:2287</code> · 
+            
+              <code>src\main\java\org\apache\commons\lang3\ArrayUtils.java:2332</code>
+            
+             <em>(+7)</em>
+          </td>
+        </tr>
+        
+        <tr>
+          <td>10</td>
+          <td><strong>10</strong></td>
+          <td>5</td>
+          <td>
+            
+              <code>src\main\java\org\apache\commons\lang3\ArrayUtils.java:2242</code> · 
+            
+              <code>src\main\java\org\apache\commons\lang3\ArrayUtils.java:2288</code> · 
+            
+              <code>src\main\java\org\apache\commons\lang3\ArrayUtils.java:2333</code>
+            
+             <em>(+7)</em>
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+    
+  </section>
+
+  <!-- DINÂMICA -->
+  <section>
+    <h2>Módulo II — Eficiência de Desempenho</h2>
+    <p class="rationale">Status: <strong>ok</strong> · Build executado com sucesso, mas o projeto não parece ser executável (sem Spring Boot e sem main-class detectável). Benchmark não aplicável.</p>
+    
+  </section>
+
+  <!-- COBERTURA -->
+  <section>
+    <h2>Módulo III — Cobertura de Testes</h2>
+    <p class="rationale">Status: <strong>failed</strong> · Falha rodando testes:
+untime.java:54)
+	at org.jacoco.agent.rt.internal_aeaf9ab.PreMain.premain(PreMain.java:50)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	... 3 more
+Caused by: java.lang.LinkageError: loader 'bootstrap' attempted duplicate class definition for java.lang.$JaCoCo. (java.lang.$JaCoCo is in module java.base of loader 'bootstrap')
+	at java.base/java.lang.ClassLoader.defineClass0(Native Method)
+	at java.base/java.lang.System$1.defineClass(System.java:2051)
+	at java.base/java.lang.invoke.MethodHandles$Lookup$ClassDefiner.defineClass(MethodHandles.java:2354)
+	at java.base/java.lang.invoke.MethodHandles$Lookup$ClassDefiner.defineClass(MethodHandles.java:2329)
+	at java.base/java.lang.invoke.MethodHandles$Lookup.defineClass(MethodHandles.java:1753)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	... 8 more
+*** java.lang.instrument ASSERTION FAILED ***: "!errorOutstanding" with message Outstanding error when calling method in invokeJavaAgentMainMethod at s\src\java.instrument\share\native\libinstrument\JPLISAgent.c line: 627
+*** java.lang.instrument ASSERTION FAILED ***: "success" with message invokeJavaAgentMainMethod failed at s\src\java.instrument\share\native\libinstrument\JPLISAgent.c line: 466
+*** java.lang.instrument ASSERTION FAILED ***: "result" with message agent load/premain call failed at s\src\java.instrument\share\native\libinstrument\JPLISAgent.c line: 429
+</p>
+    
+  </section>
+
+  <!-- DETALHE POR ARQUIVO -->
+  <section>
+    <h2>Detalhe por Arquivo</h2>
+    <table>
+      <thead><tr><th>Arquivo</th><th>Métodos</th><th>CC total</th><th>CC máx</th><th>Cobertura</th></tr></thead>
+      <tbody>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\RandomStringUtils.java</code></td>
+          <td>45</td>
+          <td>81</td>
+          <td>35</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\builder\ToStringStyle.java</code></td>
+          <td>148</td>
+          <td>231</td>
+          <td>25</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\math\NumberUtils.java</code></td>
+          <td>68</td>
+          <td>145</td>
+          <td>25</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\time\DurationFormatUtils.java</code></td>
+          <td>20</td>
+          <td>77</td>
+          <td>22</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\time\DateUtils.java</code></td>
+          <td>71</td>
+          <td>106</td>
+          <td>21</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\ClassUtils.java</code></td>
+          <td>59</td>
+          <td>136</td>
+          <td>18</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\CharSequenceUtils.java</code></td>
+          <td>9</td>
+          <td>54</td>
+          <td>17</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\StringUtils.java</code></td>
+          <td>245</td>
+          <td>612</td>
+          <td>15</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\text\StrSubstitutor.java</code></td>
+          <td>55</td>
+          <td>94</td>
+          <td>15</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\time\FastDatePrinter.java</code></td>
+          <td>97</td>
+          <td>145</td>
+          <td>13</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\reflect\TypeUtils.java</code></td>
+          <td>81</td>
+          <td>226</td>
+          <td>12</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\text\WordUtils.java</code></td>
+          <td>15</td>
+          <td>44</td>
+          <td>12</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\BooleanUtils.java</code></td>
+          <td>47</td>
+          <td>98</td>
+          <td>11</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\builder\DiffBuilder.java</code></td>
+          <td>37</td>
+          <td>48</td>
+          <td>11</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\AnnotationUtils.java</code></td>
+          <td>10</td>
+          <td>44</td>
+          <td>10</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\Conversion.java</code></td>
+          <td>43</td>
+          <td>135</td>
+          <td>10</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\LocaleUtils.java</code></td>
+          <td>21</td>
+          <td>44</td>
+          <td>10</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\builder\EqualsBuilder.java</code></td>
+          <td>45</td>
+          <td>118</td>
+          <td>10</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\reflect\MethodUtils.java</code></td>
+          <td>34</td>
+          <td>69</td>
+          <td>10</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\text\translate\NumericEntityUnescaper.java</code></td>
+          <td>3</td>
+          <td>13</td>
+          <td>10</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\builder\CompareToBuilder.java</code></td>
+          <td>39</td>
+          <td>114</td>
+          <td>9</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\builder\HashCodeBuilder.java</code></td>
+          <td>43</td>
+          <td>69</td>
+          <td>9</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\math\Fraction.java</code></td>
+          <td>36</td>
+          <td>96</td>
+          <td>8</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\text\StrTokenizer.java</code></td>
+          <td>64</td>
+          <td>96</td>
+          <td>8</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\ObjectUtils.java</code></td>
+          <td>54</td>
+          <td>78</td>
+          <td>7</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\compare\ObjectToStringComparator.java</code></td>
+          <td>2</td>
+          <td>8</td>
+          <td>7</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\exception\ExceptionUtils.java</code></td>
+          <td>42</td>
+          <td>74</td>
+          <td>7</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\text\ExtendedMessageFormat.java</code></td>
+          <td>21</td>
+          <td>44</td>
+          <td>7</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\CharRange.java</code></td>
+          <td>19</td>
+          <td>37</td>
+          <td>6</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\CharSetUtils.java</code></td>
+          <td>9</td>
+          <td>22</td>
+          <td>6</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\Strings.java</code></td>
+          <td>46</td>
+          <td>98</td>
+          <td>6</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\time\FastDateParser.java</code></td>
+          <td>59</td>
+          <td>94</td>
+          <td>6</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\CharSet.java</code></td>
+          <td>8</td>
+          <td>17</td>
+          <td>5</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\JavaVersion.java</code></td>
+          <td>8</td>
+          <td>14</td>
+          <td>5</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\Range.java</code></td>
+          <td>30</td>
+          <td>54</td>
+          <td>5</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\concurrent\BasicThreadFactory.java</code></td>
+          <td>19</td>
+          <td>23</td>
+          <td>5</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\Failable.java</code></td>
+          <td>37</td>
+          <td>44</td>
+          <td>5</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\reflect\FieldUtils.java</code></td>
+          <td>36</td>
+          <td>45</td>
+          <td>5</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\reflect\MemberUtils.java</code></td>
+          <td>20</td>
+          <td>37</td>
+          <td>5</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\text\translate\CharSequenceTranslator.java</code></td>
+          <td>6</td>
+          <td>11</td>
+          <td>5</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\text\translate\UnicodeEscaper.java</code></td>
+          <td>8</td>
+          <td>12</td>
+          <td>5</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\StringEscapeUtils.java</code></td>
+          <td>19</td>
+          <td>24</td>
+          <td>4</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\concurrent\MultiBackgroundInitializer.java</code></td>
+          <td>15</td>
+          <td>22</td>
+          <td>4</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\concurrent\TimedSemaphore.java</code></td>
+          <td>27</td>
+          <td>36</td>
+          <td>4</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\exception\DefaultExceptionContext.java</code></td>
+          <td>9</td>
+          <td>12</td>
+          <td>4</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\mutable\MutableObject.java</code></td>
+          <td>7</td>
+          <td>10</td>
+          <td>4</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\reflect\ConstructorUtils.java</code></td>
+          <td>9</td>
+          <td>15</td>
+          <td>4</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\reflect\InheritanceUtils.java</code></td>
+          <td>2</td>
+          <td>5</td>
+          <td>4</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\text\translate\LookupTranslator.java</code></td>
+          <td>2</td>
+          <td>8</td>
+          <td>4</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\text\translate\NumericEntityEscaper.java</code></td>
+          <td>7</td>
+          <td>10</td>
+          <td>4</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\text\translate\OctalUnescaper.java</code></td>
+          <td>3</td>
+          <td>6</td>
+          <td>4</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\text\translate\UnicodeUnescaper.java</code></td>
+          <td>2</td>
+          <td>5</td>
+          <td>4</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\time\AbstractFormatCache.java</code></td>
+          <td>13</td>
+          <td>18</td>
+          <td>4</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\time\FastTimeZone.java</code></td>
+          <td>6</td>
+          <td>9</td>
+          <td>4</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\AppendableJoiner.java</code></td>
+          <td>18</td>
+          <td>22</td>
+          <td>3</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\CachedRandomBits.java</code></td>
+          <td>2</td>
+          <td>5</td>
+          <td>3</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\SystemUtils.java</code></td>
+          <td>23</td>
+          <td>28</td>
+          <td>3</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\builder\AbstractReflection.java</code></td>
+          <td>13</td>
+          <td>16</td>
+          <td>3</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\builder\IDKey.java</code></td>
+          <td>3</td>
+          <td>5</td>
+          <td>3</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\concurrent\AtomicInitializer.java</code></td>
+          <td>9</td>
+          <td>11</td>
+          <td>3</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\concurrent\BackgroundInitializer.java</code></td>
+          <td>21</td>
+          <td>27</td>
+          <td>3</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\concurrent\ConcurrentUtils.java</code></td>
+          <td>18</td>
+          <td>25</td>
+          <td>3</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\concurrent\ConstantInitializer.java</code></td>
+          <td>7</td>
+          <td>9</td>
+          <td>3</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\concurrent\LazyInitializer.java</code></td>
+          <td>8</td>
+          <td>10</td>
+          <td>3</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\concurrent\ThresholdCircuitBreaker.java</code></td>
+          <td>5</td>
+          <td>7</td>
+          <td>3</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\event\EventUtils.java</code></td>
+          <td>6</td>
+          <td>8</td>
+          <td>3</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\math\IEEE754rUtils.java</code></td>
+          <td>13</td>
+          <td>21</td>
+          <td>3</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\reflect\TypeLiteral.java</code></td>
+          <td>5</td>
+          <td>7</td>
+          <td>3</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\text\StrMatcher.java</code></td>
+          <td>27</td>
+          <td>34</td>
+          <td>3</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\time\GmtTimeZone.java</code></td>
+          <td>11</td>
+          <td>15</td>
+          <td>3</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\time\StopWatch.java</code></td>
+          <td>46</td>
+          <td>60</td>
+          <td>3</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\tuple\Pair.java</code></td>
+          <td>16</td>
+          <td>18</td>
+          <td>3</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\tuple\Triple.java</code></td>
+          <td>12</td>
+          <td>14</td>
+          <td>3</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\util\FluentBitSet.java</code></td>
+          <td>44</td>
+          <td>46</td>
+          <td>3</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\ArchUtils.java</code></td>
+          <td>15</td>
+          <td>16</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\ArrayFill.java</code></td>
+          <td>15</td>
+          <td>26</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\ArraySorter.java</code></td>
+          <td>10</td>
+          <td>19</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\AutoCloseables.java</code></td>
+          <td>7</td>
+          <td>11</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\CharEncoding.java</code></td>
+          <td>2</td>
+          <td>3</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\CharUtils.java</code></td>
+          <td>26</td>
+          <td>28</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\ClassLoaderUtils.java</code></td>
+          <td>6</td>
+          <td>7</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\EnumUtils.java</code></td>
+          <td>23</td>
+          <td>27</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\Functions.java</code></td>
+          <td>34</td>
+          <td>35</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\RandomUtils.java</code></td>
+          <td>29</td>
+          <td>33</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\RegExUtils.java</code></td>
+          <td>21</td>
+          <td>26</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\RuntimeEnvironment.java</code></td>
+          <td>5</td>
+          <td>6</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\SerializationUtils.java</code></td>
+          <td>9</td>
+          <td>11</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\Streams.java</code></td>
+          <td>22</td>
+          <td>23</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\SystemProperties.java</code></td>
+          <td>205</td>
+          <td>206</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\ThreadUtils.java</code></td>
+          <td>35</td>
+          <td>39</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\Validate.java</code></td>
+          <td>54</td>
+          <td>91</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\builder\DiffResult.java</code></td>
+          <td>9</td>
+          <td>10</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\builder\MultilineRecursiveToStringStyle.java</code></td>
+          <td>14</td>
+          <td>15</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\builder\RecursiveToStringStyle.java</code></td>
+          <td>4</td>
+          <td>5</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\builder\ReflectionDiffBuilder.java</code></td>
+          <td>16</td>
+          <td>20</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\builder\ToStringBuilder.java</code></td>
+          <td>70</td>
+          <td>73</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\concurrent\AbstractCircuitBreaker.java</code></td>
+          <td>12</td>
+          <td>13</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\concurrent\AbstractConcurrentInitializer.java</code></td>
+          <td>11</td>
+          <td>13</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\concurrent\AtomicSafeInitializer.java</code></td>
+          <td>9</td>
+          <td>10</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\concurrent\EventCountCircuitBreaker.java</code></td>
+          <td>30</td>
+          <td>32</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\concurrent\Memoizer.java</code></td>
+          <td>6</td>
+          <td>7</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\event\EventListenerSupport.java</code></td>
+          <td>19</td>
+          <td>20</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\exception\ContextedException.java</code></td>
+          <td>14</td>
+          <td>15</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\exception\ContextedRuntimeException.java</code></td>
+          <td>14</td>
+          <td>15</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\Consumers.java</code></td>
+          <td>3</td>
+          <td>4</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableConsumer.java</code></td>
+          <td>4</td>
+          <td>5</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\mutable\MutableBoolean.java</code></td>
+          <td>16</td>
+          <td>17</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\mutable\MutableByte.java</code></td>
+          <td>31</td>
+          <td>32</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\mutable\MutableInt.java</code></td>
+          <td>30</td>
+          <td>31</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\mutable\MutableLong.java</code></td>
+          <td>30</td>
+          <td>31</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\mutable\MutableShort.java</code></td>
+          <td>31</td>
+          <td>32</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\reflect\AccessibleObjects.java</code></td>
+          <td>2</td>
+          <td>3</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\stream\Streams.java</code></td>
+          <td>43</td>
+          <td>44</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\text\FormattableUtils.java</code></td>
+          <td>6</td>
+          <td>7</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\text\StrLookup.java</code></td>
+          <td>8</td>
+          <td>9</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\text\translate\AggregateTranslator.java</code></td>
+          <td>2</td>
+          <td>3</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\time\CalendarUtils.java</code></td>
+          <td>19</td>
+          <td>20</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\time\DurationUtils.java</code></td>
+          <td>17</td>
+          <td>18</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\time\FastDateFormat.java</code></td>
+          <td>42</td>
+          <td>43</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\tuple\MutablePair.java</code></td>
+          <td>12</td>
+          <td>13</td>
+          <td>2</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\BitField.java</code></td>
+          <td>27</td>
+          <td>27</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\Charsets.java</code></td>
+          <td>3</td>
+          <td>3</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\ClassPathUtils.java</code></td>
+          <td>7</td>
+          <td>7</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\DoubleRange.java</code></td>
+          <td>4</td>
+          <td>4</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\IntegerRange.java</code></td>
+          <td>5</td>
+          <td>5</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\LongRange.java</code></td>
+          <td>5</td>
+          <td>5</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\NotImplementedException.java</code></td>
+          <td>8</td>
+          <td>8</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\NumberRange.java</code></td>
+          <td>1</td>
+          <td>1</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\SerializationException.java</code></td>
+          <td>4</td>
+          <td>4</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\arch\Processor.java</code></td>
+          <td>13</td>
+          <td>13</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\builder\AbstractSupplier.java</code></td>
+          <td>2</td>
+          <td>2</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\builder\Builder.java</code></td>
+          <td>1</td>
+          <td>1</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\builder\Diff.java</code></td>
+          <td>6</td>
+          <td>6</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\builder\Diffable.java</code></td>
+          <td>1</td>
+          <td>1</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\builder\Reflection.java</code></td>
+          <td>1</td>
+          <td>1</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\builder\StandardToStringStyle.java</code></td>
+          <td>41</td>
+          <td>41</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\compare\ComparableUtils.java</code></td>
+          <td>20</td>
+          <td>20</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\concurrent\AbstractFutureProxy.java</code></td>
+          <td>7</td>
+          <td>7</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\concurrent\CallableBackgroundInitializer.java</code></td>
+          <td>5</td>
+          <td>5</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\concurrent\CircuitBreaker.java</code></td>
+          <td>6</td>
+          <td>6</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\concurrent\CircuitBreakingException.java</code></td>
+          <td>4</td>
+          <td>4</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\concurrent\Computable.java</code></td>
+          <td>1</td>
+          <td>1</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\concurrent\ConcurrentException.java</code></td>
+          <td>4</td>
+          <td>4</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\concurrent\ConcurrentRuntimeException.java</code></td>
+          <td>3</td>
+          <td>3</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\concurrent\FutureTasks.java</code></td>
+          <td>2</td>
+          <td>2</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\concurrent\UncheckedExecutionException.java</code></td>
+          <td>1</td>
+          <td>1</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\concurrent\UncheckedFuture.java</code></td>
+          <td>5</td>
+          <td>5</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\concurrent\UncheckedFutureImpl.java</code></td>
+          <td>3</td>
+          <td>3</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\concurrent\UncheckedTimeoutException.java</code></td>
+          <td>1</td>
+          <td>1</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\concurrent\locks\LockingVisitors.java</code></td>
+          <td>42</td>
+          <td>42</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\exception\CloneFailedException.java</code></td>
+          <td>3</td>
+          <td>3</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\exception\ExceptionContext.java</code></td>
+          <td>7</td>
+          <td>7</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\exception\UncheckedException.java</code></td>
+          <td>1</td>
+          <td>1</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\exception\UncheckedIllegalAccessException.java</code></td>
+          <td>1</td>
+          <td>1</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\exception\UncheckedInterruptedException.java</code></td>
+          <td>1</td>
+          <td>1</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\exception\UncheckedReflectiveOperationException.java</code></td>
+          <td>1</td>
+          <td>1</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\BooleanConsumer.java</code></td>
+          <td>3</td>
+          <td>3</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\ByteConsumer.java</code></td>
+          <td>3</td>
+          <td>3</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\ByteSupplier.java</code></td>
+          <td>1</td>
+          <td>1</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableBiConsumer.java</code></td>
+          <td>3</td>
+          <td>3</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableBiFunction.java</code></td>
+          <td>3</td>
+          <td>3</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableBiPredicate.java</code></td>
+          <td>6</td>
+          <td>6</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableBooleanSupplier.java</code></td>
+          <td>1</td>
+          <td>1</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableByteConsumer.java</code></td>
+          <td>3</td>
+          <td>3</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableByteSupplier.java</code></td>
+          <td>1</td>
+          <td>1</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableCallable.java</code></td>
+          <td>1</td>
+          <td>1</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableDoubleBinaryOperator.java</code></td>
+          <td>1</td>
+          <td>1</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableDoubleConsumer.java</code></td>
+          <td>3</td>
+          <td>3</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableDoubleFunction.java</code></td>
+          <td>2</td>
+          <td>2</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableDoublePredicate.java</code></td>
+          <td>6</td>
+          <td>6</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableDoubleSupplier.java</code></td>
+          <td>1</td>
+          <td>1</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableDoubleToIntFunction.java</code></td>
+          <td>2</td>
+          <td>2</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableDoubleToLongFunction.java</code></td>
+          <td>2</td>
+          <td>2</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableDoubleUnaryOperator.java</code></td>
+          <td>5</td>
+          <td>5</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableFunction.java</code></td>
+          <td>6</td>
+          <td>6</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableIntBinaryOperator.java</code></td>
+          <td>1</td>
+          <td>1</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableIntConsumer.java</code></td>
+          <td>3</td>
+          <td>3</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableIntFunction.java</code></td>
+          <td>2</td>
+          <td>2</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableIntPredicate.java</code></td>
+          <td>6</td>
+          <td>6</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableIntSupplier.java</code></td>
+          <td>1</td>
+          <td>1</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableIntToDoubleFunction.java</code></td>
+          <td>2</td>
+          <td>2</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableIntToFloatFunction.java</code></td>
+          <td>2</td>
+          <td>2</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableIntToLongFunction.java</code></td>
+          <td>2</td>
+          <td>2</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableIntUnaryOperator.java</code></td>
+          <td>5</td>
+          <td>5</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableLongBinaryOperator.java</code></td>
+          <td>1</td>
+          <td>1</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableLongConsumer.java</code></td>
+          <td>3</td>
+          <td>3</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableLongFunction.java</code></td>
+          <td>2</td>
+          <td>2</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableLongPredicate.java</code></td>
+          <td>6</td>
+          <td>6</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableLongSupplier.java</code></td>
+          <td>1</td>
+          <td>1</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableLongToDoubleFunction.java</code></td>
+          <td>2</td>
+          <td>2</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableLongToIntFunction.java</code></td>
+          <td>2</td>
+          <td>2</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableLongUnaryOperator.java</code></td>
+          <td>5</td>
+          <td>5</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableObjDoubleConsumer.java</code></td>
+          <td>2</td>
+          <td>2</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableObjIntConsumer.java</code></td>
+          <td>2</td>
+          <td>2</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableObjLongConsumer.java</code></td>
+          <td>2</td>
+          <td>2</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailablePredicate.java</code></td>
+          <td>6</td>
+          <td>6</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableRunnable.java</code></td>
+          <td>1</td>
+          <td>1</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableShortSupplier.java</code></td>
+          <td>1</td>
+          <td>1</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableSupplier.java</code></td>
+          <td>2</td>
+          <td>2</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableToBooleanFunction.java</code></td>
+          <td>2</td>
+          <td>2</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableToDoubleBiFunction.java</code></td>
+          <td>2</td>
+          <td>2</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableToDoubleFunction.java</code></td>
+          <td>2</td>
+          <td>2</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableToIntBiFunction.java</code></td>
+          <td>2</td>
+          <td>2</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableToIntFunction.java</code></td>
+          <td>2</td>
+          <td>2</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableToLongBiFunction.java</code></td>
+          <td>2</td>
+          <td>2</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\FailableToLongFunction.java</code></td>
+          <td>2</td>
+          <td>2</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\Functions.java</code></td>
+          <td>6</td>
+          <td>6</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\IntToCharFunction.java</code></td>
+          <td>1</td>
+          <td>1</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\MethodInvokers.java</code></td>
+          <td>13</td>
+          <td>13</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\Predicates.java</code></td>
+          <td>3</td>
+          <td>3</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\Suppliers.java</code></td>
+          <td>3</td>
+          <td>3</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\ToBooleanBiFunction.java</code></td>
+          <td>1</td>
+          <td>1</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\TriConsumer.java</code></td>
+          <td>2</td>
+          <td>2</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\TriFunction.java</code></td>
+          <td>2</td>
+          <td>2</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\mutable\Mutable.java</code></td>
+          <td>3</td>
+          <td>3</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\mutable\MutableDouble.java</code></td>
+          <td>32</td>
+          <td>32</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\mutable\MutableFloat.java</code></td>
+          <td>32</td>
+          <td>32</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\reflect\Typed.java</code></td>
+          <td>1</td>
+          <td>1</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\stream\IntStreams.java</code></td>
+          <td>4</td>
+          <td>4</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\stream\LangCollectors.java</code></td>
+          <td>12</td>
+          <td>12</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\text\CompositeFormat.java</code></td>
+          <td>6</td>
+          <td>6</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\text\FormatFactory.java</code></td>
+          <td>1</td>
+          <td>1</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\text\translate\CodePointTranslator.java</code></td>
+          <td>3</td>
+          <td>3</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\text\translate\EntityArrays.java</code></td>
+          <td>12</td>
+          <td>12</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\text\translate\JavaUnicodeEscaper.java</code></td>
+          <td>6</td>
+          <td>6</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\text\translate\UnicodeUnpairedSurrogateRemover.java</code></td>
+          <td>2</td>
+          <td>2</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\time\DateFormatUtils.java</code></td>
+          <td>18</td>
+          <td>18</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\time\DateParser.java</code></td>
+          <td>8</td>
+          <td>8</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\time\DatePrinter.java</code></td>
+          <td>13</td>
+          <td>13</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\time\ImmutableTimeZone.java</code></td>
+          <td>17</td>
+          <td>17</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\time\TimeZones.java</code></td>
+          <td>4</td>
+          <td>4</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\tuple\ImmutablePair.java</code></td>
+          <td>11</td>
+          <td>11</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\tuple\ImmutableTriple.java</code></td>
+          <td>8</td>
+          <td>8</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\tuple\MutableTriple.java</code></td>
+          <td>11</td>
+          <td>11</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\util\IterableStringTokenizer.java</code></td>
+          <td>7</td>
+          <td>7</td>
+          <td>1</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\package-info.java</code></td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\arch\package-info.java</code></td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\builder\DiffExclude.java</code></td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\builder\EqualsExclude.java</code></td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\builder\HashCodeExclude.java</code></td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\builder\package-info.java</code></td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\builder\ToStringExclude.java</code></td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\builder\ToStringSummary.java</code></td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\compare\package-info.java</code></td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\concurrent\ConcurrentInitializer.java</code></td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\concurrent\package-info.java</code></td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\concurrent\locks\package-info.java</code></td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\event\package-info.java</code></td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\exception\package-info.java</code></td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\function\package-info.java</code></td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\math\package-info.java</code></td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\mutable\package-info.java</code></td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\reflect\package-info.java</code></td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\stream\package-info.java</code></td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\text\package-info.java</code></td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\text\translate\package-info.java</code></td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\time\package-info.java</code></td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\tuple\package-info.java</code></td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>src\main\java\org\apache\commons\lang3\util\package-info.java</code></td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>
+            —
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </section>
+
+</main>
+
+<footer>
+  Gerado por <strong>ISO 25010 Audit Tool</strong> · Use Ctrl+P para exportar como PDF.
+</footer>
+</body>
+</html>
